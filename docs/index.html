@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Research Atlas · OpenAlex 2015–2025</title>
+  <meta name="description" content="Explore 22,096 papers across six AI research areas by year, institutional affiliation, citation count and open access.">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./dashboard.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#overview" aria-label="AI Research Atlas home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>AI Research Atlas
+      </a>
+      <div class="actions">
+        <button id="about"><span data-icon="info"></span>Methodology</button>
+        <a class="github" href="https://github.com/alphaaa-m/ai_research_openalex" aria-label="GitHub repository" title="View repository"><span data-icon="github"></span></a>
+        <a class="download" href="https://github.com/alphaaa-m/ai_research_openalex/raw/refs/heads/main/ai_research.pbix"><span data-icon="download"></span>Power BI<span class="long"> report</span></a>
+      </div>
+    </div>
+    <nav class="wrap" aria-label="Analysis pages">
+      <a href="#overview"><span data-icon="grid"></span>Overview</a>
+      <a href="#areas"><span data-icon="layers"></span>Research areas</a>
+      <a href="#collaboration"><span data-icon="globe"></span>Collaboration</a>
+      <a href="#citations"><span data-icon="book"></span>Citations</a>
+      <a href="#access"><span data-icon="lock"></span>Open access</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <div><h1 id="heading">Research overview</h1><p id="description">A sample of AI articles and reviews from OpenAlex, 2015–2025.</p></div>
+      <button class="reset" id="reset"><span data-icon="reset"></span>Reset filters</button>
+    </div>
+    <div role="status" id="status">Loading the publication sample…</div>
+    <div id="dashboard" hidden>
+      <form id="filters" aria-label="Filter papers">
+        <label>From<select name="from"></select></label>
+        <label>To<select name="to"></select></label>
+        <label>Research area<select name="area"></select></label>
+        <label>Affiliation country<select name="country"></select></label>
+        <label>Publication type<select name="type"></select></label>
+        <label>Access<select name="access"></select></label>
+      </form>
+      <div id="extra"></div>
+      <section id="metrics" aria-label="Key figures" aria-live="polite"></section>
+      <section id="charts" aria-label="Analysis"></section>
+      <section class="panel papers">
+        <div class="table-head">
+          <div><h2>Explore papers <span id="count"></span></h2></div>
+          <div class="tools">
+            <label class="search"><span data-icon="search"></span><input type="search" placeholder="Search titles or sources" aria-label="Search titles or sources" id="query"></label>
+            <button id="export"><span data-icon="download"></span>CSV</button>
+          </div>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr>
+              <th>Paper &amp; source</th><th>Research area</th>
+              <th><button data-sort="year">Year</button></th>
+              <th><button data-sort="citations">Citations</button></th><th>Access</th>
+            </tr></thead>
+            <tbody id="results"></tbody>
+          </table>
+        </div>
+        <div class="pagination"><span id="range"></span><button id="prev">Previous</button><button id="next">Next</button></div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">Muneeb Ashraf <span>·</span> Data from <a href="https://openalex.org/">OpenAlex</a> (CC0) <span>·</span> December 2026 snapshot</footer>
+  <dialog id="method">
+    <button class="close" aria-label="Close" autofocus>×</button>
+    <h2>About this sample</h2>
+    <p>Three rounds of OpenAlex title searches returned 26,406 results for articles and reviews published from 2015 through 2025. Removing duplicate work IDs left 22,096 papers.</p>
+    <h3>Research areas and topics</h3>
+    <p>Six English search groups had caps of 800, 1,200 and 2,600 results per group in successive rounds. Each paper has one reporting area and can have multiple OpenAlex topics. Counts describe this sample. Search limits and wording affect the mix.</p>
+    <h3>Collaboration</h3>
+    <p>Countries come from institutional affiliations. International papers include at least two known countries. The international percentage uses only papers with country data. Selecting a country includes all partnerships on each matching paper.</p>
+    <h3>Citations and access</h3>
+    <p>Citations are totals at collection in December 2026. Newer papers have had less time to accumulate citations. Open access means OpenAlex identified a freely available copy. The percentage excludes unknown access labels.</p>
+    <p><a href="https://github.com/alphaaa-m/ai_research_openalex#readme">Data and Python scripts ↗</a></p>
+  </dialog>
+  <div role="tooltip" id="tip" hidden></div>
+</body>
+</html>

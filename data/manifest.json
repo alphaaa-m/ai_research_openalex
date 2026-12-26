@@ -1,0 +1,1325 @@
+{
+  "source": "https://api.openalex.org/works",
+  "license": "OpenAlex metadata, CC0",
+  "retrieval_first_utc": "2026-12-16T21:12:14+00:00",
+  "retrieval_last_utc": "2026-12-20T22:26:45+00:00",
+  "publication_years_inclusive": [
+    2015,
+    2025
+  ],
+  "scope": "Six English title expressions. Two original passes plus a third append-only draw of articles and reviews. Bounded sample.",
+  "passes": [
+    {
+      "seed": 136,
+      "max_hits_per_search": 800,
+      "queries": [
+        {
+          "theme": "AI agents",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"AI agents\" OR \"agentic AI\"",
+            "sample": 800,
+            "seed": 136,
+            "per_page": 100,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi"
+          },
+          "returned_rows": 800,
+          "unique_ids": 800,
+          "pages": [
+            {
+              "checkpoint": "q01-p01.json.gz",
+              "retrieved_utc": "2026-12-16T21:12:14+00:00",
+              "rows": 100,
+              "sha256": "f5f7f8fa4eb2fbc359426bb99db9b71c8eb063afac45cd15a1e5963015cbd46b"
+            },
+            {
+              "checkpoint": "q01-p02.json.gz",
+              "retrieved_utc": "2026-12-16T21:12:22+00:00",
+              "rows": 100,
+              "sha256": "8196c6308791fb19c9203822a011f0d8ebeddc3c93be1c81907f3a3d304b0c80"
+            },
+            {
+              "checkpoint": "q01-p03.json.gz",
+              "retrieved_utc": "2026-12-16T21:12:26+00:00",
+              "rows": 100,
+              "sha256": "3b737d99b2dbd7b504471f012fe2bc18a579b0756c4a4f038bce56bb69a56a50"
+            },
+            {
+              "checkpoint": "q01-p04.json.gz",
+              "retrieved_utc": "2026-12-16T21:12:30+00:00",
+              "rows": 100,
+              "sha256": "82f28ceb6ac9257d20c17bfc8e03b380e003e2d0de78e9f5c17ac5b37fa62cb2"
+            },
+            {
+              "checkpoint": "q01-p05.json.gz",
+              "retrieved_utc": "2026-12-16T21:12:33+00:00",
+              "rows": 100,
+              "sha256": "8e6020987d09c10750971dba4bb487220c6ddc0f25ffbc0bec9e4b050e891693"
+            },
+            {
+              "checkpoint": "q01-p06.json.gz",
+              "retrieved_utc": "2026-12-16T21:12:38+00:00",
+              "rows": 100,
+              "sha256": "ce8d379cc2b2b7255958813d25fdf7fe0f6c05fd5d33f5b34dc81fd96734c262"
+            },
+            {
+              "checkpoint": "q01-p07.json.gz",
+              "retrieved_utc": "2026-12-16T21:12:42+00:00",
+              "rows": 100,
+              "sha256": "1bfa5fe757b1f575d53be91e9a27e0f18a21b8981f403a7176045a5c3191f7ec"
+            },
+            {
+              "checkpoint": "q01-p08.json.gz",
+              "retrieved_utc": "2026-12-16T21:12:48+00:00",
+              "rows": 100,
+              "sha256": "bb7f36edd41236b65773e94109e35690ba4f15302529fc4a28e3ed7c3a9001a9"
+            }
+          ]
+        },
+        {
+          "theme": "LLMs",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"large language models\"",
+            "sample": 800,
+            "seed": 136,
+            "per_page": 100,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi"
+          },
+          "returned_rows": 800,
+          "unique_ids": 800,
+          "pages": [
+            {
+              "checkpoint": "q02-p01.json.gz",
+              "retrieved_utc": "2026-12-16T21:18:06+00:00",
+              "rows": 100,
+              "sha256": "b300100e721a146761ad86c3727fb7158cdf7d23620a61902669e0199f519c24"
+            },
+            {
+              "checkpoint": "q02-p02.json.gz",
+              "retrieved_utc": "2026-12-16T21:18:11+00:00",
+              "rows": 100,
+              "sha256": "e95df2b09e5117944fd9458702748460fe820a4bdcdee5e1cb7b2f88dc3e4dc6"
+            },
+            {
+              "checkpoint": "q02-p03.json.gz",
+              "retrieved_utc": "2026-12-16T21:18:16+00:00",
+              "rows": 100,
+              "sha256": "d2d5c4f88d6029d13cd4051dbd0a5697f506cb4397ef67f1257b44ceead1f59d"
+            },
+            {
+              "checkpoint": "q02-p04.json.gz",
+              "retrieved_utc": "2026-12-16T21:18:20+00:00",
+              "rows": 100,
+              "sha256": "535a1f50c94c991f00b4775c342613af8554abfb2d0459dcbee16e7eddcfb554"
+            },
+            {
+              "checkpoint": "q02-p05.json.gz",
+              "retrieved_utc": "2026-12-16T21:18:25+00:00",
+              "rows": 100,
+              "sha256": "f8f0d59c6100f747834a3e66be3a238830da8000c5aef5ab05d5dbbbd931f608"
+            },
+            {
+              "checkpoint": "q02-p06.json.gz",
+              "retrieved_utc": "2026-12-16T21:18:29+00:00",
+              "rows": 100,
+              "sha256": "852620f308f04f7b75d6131e31e22bbcb3f81174a0e35715d722bc2252052fe0"
+            },
+            {
+              "checkpoint": "q02-p07.json.gz",
+              "retrieved_utc": "2026-12-16T21:18:34+00:00",
+              "rows": 100,
+              "sha256": "116d0819f2a667a24d39a7f7b46e5cb1abb9ba4e4f7743821723e23b15f04673"
+            },
+            {
+              "checkpoint": "q02-p08.json.gz",
+              "retrieved_utc": "2026-12-16T21:18:39+00:00",
+              "rows": 100,
+              "sha256": "0c317944791799b67625064fc4fccce106c60e8bb369fd75fca3b9d3b010e5cc"
+            }
+          ]
+        },
+        {
+          "theme": "Explainable AI",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"explainable AI\" OR \"explainable artificial intelligence\" OR \"XAI\"",
+            "sample": 800,
+            "seed": 136,
+            "per_page": 100,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi"
+          },
+          "returned_rows": 800,
+          "unique_ids": 800,
+          "pages": [
+            {
+              "checkpoint": "q03-p01.json.gz",
+              "retrieved_utc": "2026-12-16T21:13:26+00:00",
+              "rows": 100,
+              "sha256": "02ea85dde39c3d99d7d2e1af0d1f0c6eaa808eba997510f6ab5023d0ba143f60"
+            },
+            {
+              "checkpoint": "q03-p02.json.gz",
+              "retrieved_utc": "2026-12-16T21:13:30+00:00",
+              "rows": 100,
+              "sha256": "7be1a29a8c695f1179a945e0fc94bbb8f189ce6e99bc155cdeeebb9c54b89f78"
+            },
+            {
+              "checkpoint": "q03-p03.json.gz",
+              "retrieved_utc": "2026-12-16T21:13:34+00:00",
+              "rows": 100,
+              "sha256": "98a785439c224751e237300407352b82e43b5cf06c216045aa3d49b9b689b7fd"
+            },
+            {
+              "checkpoint": "q03-p04.json.gz",
+              "retrieved_utc": "2026-12-16T21:13:37+00:00",
+              "rows": 100,
+              "sha256": "97d2e590e2e3d4ee650708b7e332a27e287eed4e88c258a1333e73365f6b08cb"
+            },
+            {
+              "checkpoint": "q03-p05.json.gz",
+              "retrieved_utc": "2026-12-16T21:13:40+00:00",
+              "rows": 100,
+              "sha256": "e890b8a632194dee79133a3316e5df78dba94c45f88ecee30a9b57efe82c9f33"
+            },
+            {
+              "checkpoint": "q03-p06.json.gz",
+              "retrieved_utc": "2026-12-16T21:13:44+00:00",
+              "rows": 100,
+              "sha256": "0c785f13d31aa68d1618ae81073f47b07040656fa1d73aabe5f7fd0e19d45058"
+            },
+            {
+              "checkpoint": "q03-p07.json.gz",
+              "retrieved_utc": "2026-12-16T21:13:47+00:00",
+              "rows": 100,
+              "sha256": "9df84bc99cef691a5e4b9037e0ca067f869461e093272ad036f269e6108088ca"
+            },
+            {
+              "checkpoint": "q03-p08.json.gz",
+              "retrieved_utc": "2026-12-16T21:13:51+00:00",
+              "rows": 100,
+              "sha256": "d8a1e3957929e3d6a42cb64540c2c8399e251a53c259e504e05a81cfa1c64147"
+            }
+          ]
+        },
+        {
+          "theme": "Computer vision",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"computer vision\"",
+            "sample": 800,
+            "seed": 136,
+            "per_page": 100,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi"
+          },
+          "returned_rows": 800,
+          "unique_ids": 800,
+          "pages": [
+            {
+              "checkpoint": "q04-p01.json.gz",
+              "retrieved_utc": "2026-12-16T21:13:54+00:00",
+              "rows": 100,
+              "sha256": "ae743c0a38d5c3aed7d66205c4dbd0245235a7031ac1d85dffc3afd7a9c963f3"
+            },
+            {
+              "checkpoint": "q04-p02.json.gz",
+              "retrieved_utc": "2026-12-16T21:13:57+00:00",
+              "rows": 100,
+              "sha256": "b3b893136ea063a46addcc41190030ce0bcfe242431e67c735dc87d3b25417c1"
+            },
+            {
+              "checkpoint": "q04-p03.json.gz",
+              "retrieved_utc": "2026-12-16T21:14:01+00:00",
+              "rows": 100,
+              "sha256": "f11d802d1cf73e5e7fec309ac26b44cdadc0fe6c7b17da1b7bb60f6555e0664b"
+            },
+            {
+              "checkpoint": "q04-p04.json.gz",
+              "retrieved_utc": "2026-12-16T21:14:07+00:00",
+              "rows": 100,
+              "sha256": "284d37ca2373d4fde995431cc7f816abb3c69190cd91c29058ed4bcbd615f59a"
+            },
+            {
+              "checkpoint": "q04-p05.json.gz",
+              "retrieved_utc": "2026-12-16T21:14:11+00:00",
+              "rows": 100,
+              "sha256": "e42b134ba3741cfb91ae224a2221d7ca7905fdfa3e1ef562b2daa2c1ab42613e"
+            },
+            {
+              "checkpoint": "q04-p06.json.gz",
+              "retrieved_utc": "2026-12-16T21:14:15+00:00",
+              "rows": 100,
+              "sha256": "ac90524666ab1a5dd5bfd02e263cdf8cf841228332225b70d40d090b200858fa"
+            },
+            {
+              "checkpoint": "q04-p07.json.gz",
+              "retrieved_utc": "2026-12-16T21:14:19+00:00",
+              "rows": 100,
+              "sha256": "d5ec2132ae24cf6104ea6d9a978a81541f804b45f08dcef10a057412b91d415a"
+            },
+            {
+              "checkpoint": "q04-p08.json.gz",
+              "retrieved_utc": "2026-12-16T21:14:23+00:00",
+              "rows": 100,
+              "sha256": "4a896e2543dc54d42dd251e4f8cf06d195695c507003adddf9951c91e507cada"
+            }
+          ]
+        },
+        {
+          "theme": "Deep learning",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"deep learning\"",
+            "sample": 800,
+            "seed": 136,
+            "per_page": 100,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi"
+          },
+          "returned_rows": 800,
+          "unique_ids": 800,
+          "pages": [
+            {
+              "checkpoint": "q05-p01.json.gz",
+              "retrieved_utc": "2026-12-16T21:14:27+00:00",
+              "rows": 100,
+              "sha256": "0187948daa94fa3ac213bc17858f5aec3888af1a4b51756d34bd313e82a3fff1"
+            },
+            {
+              "checkpoint": "q05-p02.json.gz",
+              "retrieved_utc": "2026-12-16T21:14:31+00:00",
+              "rows": 100,
+              "sha256": "a239144bb059fe2abcfddd596a6651bdf7c3076954ca1f943b8cbee0c183cc05"
+            },
+            {
+              "checkpoint": "q05-p03.json.gz",
+              "retrieved_utc": "2026-12-16T21:14:37+00:00",
+              "rows": 100,
+              "sha256": "ac64c60fd90d76c4d5f2f76efee762dd5d5ce3895731529f6787468edd1c02c4"
+            },
+            {
+              "checkpoint": "q05-p04.json.gz",
+              "retrieved_utc": "2026-12-16T21:14:40+00:00",
+              "rows": 100,
+              "sha256": "a62850fa9ed2a096fd0ef1258fbfffe79ccb37bab482473d9ecccb49ffeaf7f9"
+            },
+            {
+              "checkpoint": "q05-p05.json.gz",
+              "retrieved_utc": "2026-12-16T21:14:44+00:00",
+              "rows": 100,
+              "sha256": "85236caa9cf1df0c63227a972ee5f3f7e10b789950e11ba513e88d849bbe48a5"
+            },
+            {
+              "checkpoint": "q05-p06.json.gz",
+              "retrieved_utc": "2026-12-16T21:14:48+00:00",
+              "rows": 100,
+              "sha256": "bc0b83b0bfc11d0cd8533825b078eb6cc295692b050d6767342a29b7c35e48eb"
+            },
+            {
+              "checkpoint": "q05-p07.json.gz",
+              "retrieved_utc": "2026-12-16T21:14:52+00:00",
+              "rows": 100,
+              "sha256": "8a36c7ead9505f53244987789a3b71adb3c51161ddbcf916a55a20116da2af21"
+            },
+            {
+              "checkpoint": "q05-p08.json.gz",
+              "retrieved_utc": "2026-12-16T21:14:56+00:00",
+              "rows": 100,
+              "sha256": "4d24b4208d6e103743916f16b2915f4c44f6b1ed10ade9720c3fd0b25b8db19f"
+            }
+          ]
+        },
+        {
+          "theme": "Machine learning",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"machine learning\"",
+            "sample": 800,
+            "seed": 136,
+            "per_page": 100,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi"
+          },
+          "returned_rows": 800,
+          "unique_ids": 800,
+          "pages": [
+            {
+              "checkpoint": "q06-p01.json.gz",
+              "retrieved_utc": "2026-12-16T21:15:20+00:00",
+              "rows": 100,
+              "sha256": "817259f5cdaf60a68d99591d2e1290c5d6d78a05f6be8938a583dea4b20704cb"
+            },
+            {
+              "checkpoint": "q06-p02.json.gz",
+              "retrieved_utc": "2026-12-16T21:15:26+00:00",
+              "rows": 100,
+              "sha256": "f5b0235e9dc0ff70f55c63e9918979bae6a36be546775c8b3fde0b6d849b2b5c"
+            },
+            {
+              "checkpoint": "q06-p03.json.gz",
+              "retrieved_utc": "2026-12-16T21:15:31+00:00",
+              "rows": 100,
+              "sha256": "94d16606c1196da9c832c697de95a113999e0932eaecc56df0b2824b531a7201"
+            },
+            {
+              "checkpoint": "q06-p04.json.gz",
+              "retrieved_utc": "2026-12-16T21:15:36+00:00",
+              "rows": 100,
+              "sha256": "2cd11c57417ac7a45fdfb61250e4e42a1c4aa9480914c0ff0ea9120c57e1fa67"
+            },
+            {
+              "checkpoint": "q06-p05.json.gz",
+              "retrieved_utc": "2026-12-16T21:15:42+00:00",
+              "rows": 100,
+              "sha256": "b2bafc9355ef6cbafdd18de147db17c201ba962dba3355d8f57073b09fd7c589"
+            },
+            {
+              "checkpoint": "q06-p06.json.gz",
+              "retrieved_utc": "2026-12-16T21:15:46+00:00",
+              "rows": 100,
+              "sha256": "7ebf4a13ce07d7aa0c8f868342edeecb9ecdbaa421ba4701f1f68e5c77b728f0"
+            },
+            {
+              "checkpoint": "q06-p07.json.gz",
+              "retrieved_utc": "2026-12-16T21:15:51+00:00",
+              "rows": 100,
+              "sha256": "801f32a32984f4367551b17aaa68e2a65008a6307bd5a428dc80d942480eb552"
+            },
+            {
+              "checkpoint": "q06-p08.json.gz",
+              "retrieved_utc": "2026-12-16T21:15:56+00:00",
+              "rows": 100,
+              "sha256": "ae3f1faf1d71086bc3f8539762c3b2a827fd22b628dc6da0c2575a5fa043259e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 237,
+      "max_hits_per_search": 1200,
+      "queries": [
+        {
+          "theme": "AI agents",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"AI agents\" OR \"agentic AI\"",
+            "sample": 1200,
+            "seed": 237,
+            "per_page": 200,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi,language,referenced_works_count,fwci,is_retracted"
+          },
+          "returned_rows": 1200,
+          "unique_ids": 1200,
+          "pages": [
+            {
+              "checkpoint": "q01-p01.json.gz",
+              "retrieved_utc": "2026-12-16T22:44:00+00:00",
+              "rows": 200,
+              "sha256": "464739df964832468ac91e59b2ea43a908ce253166ff9116bb84ee64d62f7498"
+            },
+            {
+              "checkpoint": "q01-p02.json.gz",
+              "retrieved_utc": "2026-12-16T22:44:03+00:00",
+              "rows": 200,
+              "sha256": "75c2092360ece6dd6844a4fbb08fefb746ac24992f80d102940e2521a5e8b6ad"
+            },
+            {
+              "checkpoint": "q01-p03.json.gz",
+              "retrieved_utc": "2026-12-16T22:44:06+00:00",
+              "rows": 200,
+              "sha256": "4294bf009a792bfc1dbbc183ba1af28b3854f56107616352fe532b6fc489281d"
+            },
+            {
+              "checkpoint": "q01-p04.json.gz",
+              "retrieved_utc": "2026-12-16T22:44:09+00:00",
+              "rows": 200,
+              "sha256": "462c2e58c4f268781a81f49b3447cb2f6a76369d4ba69a22b3773875265b18e2"
+            },
+            {
+              "checkpoint": "q01-p05.json.gz",
+              "retrieved_utc": "2026-12-16T22:44:13+00:00",
+              "rows": 200,
+              "sha256": "6c7178621a48c09e0cbb452e62bf5f08d94c7da5c5ef0a037b29dc5c887bd165"
+            },
+            {
+              "checkpoint": "q01-p06.json.gz",
+              "retrieved_utc": "2026-12-16T22:44:20+00:00",
+              "rows": 200,
+              "sha256": "74a235306c18f24c3adf0267553436f6ef122389895b6cff25818f66254e0670"
+            }
+          ]
+        },
+        {
+          "theme": "LLMs",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"large language models\"",
+            "sample": 1200,
+            "seed": 237,
+            "per_page": 200,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi,language,referenced_works_count,fwci,is_retracted"
+          },
+          "returned_rows": 1200,
+          "unique_ids": 1200,
+          "pages": [
+            {
+              "checkpoint": "q02-p01.json.gz",
+              "retrieved_utc": "2026-12-16T22:44:27+00:00",
+              "rows": 200,
+              "sha256": "767458756b98f3227ad6be5d1a7c27886db6128320a2b0f15b3cb0db32d74d41"
+            },
+            {
+              "checkpoint": "q02-p02.json.gz",
+              "retrieved_utc": "2026-12-16T22:44:31+00:00",
+              "rows": 200,
+              "sha256": "082e67aece3a1e7eb5b32b8365f796566eb274e9f6ea7beaa15894cead9a62ec"
+            },
+            {
+              "checkpoint": "q02-p03.json.gz",
+              "retrieved_utc": "2026-12-16T22:44:36+00:00",
+              "rows": 200,
+              "sha256": "7b0a1ec519f5bdd7df3786d218798e19bc441eff95e3b30ce519c2d60b756b52"
+            },
+            {
+              "checkpoint": "q02-p04.json.gz",
+              "retrieved_utc": "2026-12-16T22:44:39+00:00",
+              "rows": 200,
+              "sha256": "a7fa91eb76c0dec4e6575e779112ed6a86ebd14a1a6ce52c3f1d6ac518d58c14"
+            },
+            {
+              "checkpoint": "q02-p05.json.gz",
+              "retrieved_utc": "2026-12-16T22:44:43+00:00",
+              "rows": 200,
+              "sha256": "14c639730951fa599f8b59f0f959986d3e6268dfdca96d8e10530909defe5aa7"
+            },
+            {
+              "checkpoint": "q02-p06.json.gz",
+              "retrieved_utc": "2026-12-16T22:44:47+00:00",
+              "rows": 200,
+              "sha256": "f5a5ccaa0e6a1ef69dd05a74f0f9ebf5f1a4c7bad32e6a99895326f449a84df7"
+            }
+          ]
+        },
+        {
+          "theme": "Explainable AI",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"explainable AI\" OR \"explainable artificial intelligence\" OR \"XAI\"",
+            "sample": 1200,
+            "seed": 237,
+            "per_page": 200,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi,language,referenced_works_count,fwci,is_retracted"
+          },
+          "returned_rows": 1200,
+          "unique_ids": 1200,
+          "pages": [
+            {
+              "checkpoint": "q03-p01.json.gz",
+              "retrieved_utc": "2026-12-16T22:44:50+00:00",
+              "rows": 200,
+              "sha256": "f1100b6fe1f44a6fd36d89840cb1d1462e338bcc0c202908874c1a65ecc269f4"
+            },
+            {
+              "checkpoint": "q03-p02.json.gz",
+              "retrieved_utc": "2026-12-16T22:44:55+00:00",
+              "rows": 200,
+              "sha256": "69ac7900f92744a5e6f2ce6eefe7b30736e19c066ae771b5ac3344e33a0f66b8"
+            },
+            {
+              "checkpoint": "q03-p03.json.gz",
+              "retrieved_utc": "2026-12-16T22:44:59+00:00",
+              "rows": 200,
+              "sha256": "3db02fa1f6c7541e4259cb193bbff1056985d5e5e5f7a216ae4d65068a70c3bb"
+            },
+            {
+              "checkpoint": "q03-p04.json.gz",
+              "retrieved_utc": "2026-12-16T22:45:03+00:00",
+              "rows": 200,
+              "sha256": "ce3f7e88b927cfeac55209ef829fd9312ded56647027e1b78b6b59a596011ee0"
+            },
+            {
+              "checkpoint": "q03-p05.json.gz",
+              "retrieved_utc": "2026-12-16T22:45:11+00:00",
+              "rows": 200,
+              "sha256": "894d660ca9450883dc43b084a6396c197dc34730225336b9dc89f668da722c19"
+            },
+            {
+              "checkpoint": "q03-p06.json.gz",
+              "retrieved_utc": "2026-12-16T22:45:16+00:00",
+              "rows": 200,
+              "sha256": "5d96c30683a4f1f37e912536e3fac93d6d797d8d22e4d9290e173184733eb955"
+            }
+          ]
+        },
+        {
+          "theme": "Computer vision",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"computer vision\"",
+            "sample": 1200,
+            "seed": 237,
+            "per_page": 200,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi,language,referenced_works_count,fwci,is_retracted"
+          },
+          "returned_rows": 1200,
+          "unique_ids": 1200,
+          "pages": [
+            {
+              "checkpoint": "q04-p01.json.gz",
+              "retrieved_utc": "2026-12-16T22:45:20+00:00",
+              "rows": 200,
+              "sha256": "19d00b530c482982b86446a9dfaba19438c97c089ed11bd7f1ab4fc94266e36b"
+            },
+            {
+              "checkpoint": "q04-p02.json.gz",
+              "retrieved_utc": "2026-12-16T22:45:23+00:00",
+              "rows": 200,
+              "sha256": "d80f7be296ac5a6ddde3ec64f31841534ab02d963e8356b5b46bebc5764e44cc"
+            },
+            {
+              "checkpoint": "q04-p03.json.gz",
+              "retrieved_utc": "2026-12-16T22:45:28+00:00",
+              "rows": 200,
+              "sha256": "63e418752663c50c6d33d1617238dd9cd0ee6589180c3b48d5191207da66eda1"
+            },
+            {
+              "checkpoint": "q04-p04.json.gz",
+              "retrieved_utc": "2026-12-16T22:45:31+00:00",
+              "rows": 200,
+              "sha256": "23cbc24ba78d9206061addb825148bb8d0a23ca1dfc47fa69dd30ce9aedb938a"
+            },
+            {
+              "checkpoint": "q04-p05.json.gz",
+              "retrieved_utc": "2026-12-16T22:45:37+00:00",
+              "rows": 200,
+              "sha256": "9f9b3fe50c36c0ea0dc4754fb1c2a9e0fa996d3238406f435cd96afc738591de"
+            },
+            {
+              "checkpoint": "q04-p06.json.gz",
+              "retrieved_utc": "2026-12-16T22:45:45+00:00",
+              "rows": 200,
+              "sha256": "35080c0db37a4417267084cac3b1d0562a36337240e4ad27ce4980f771d6c946"
+            }
+          ]
+        },
+        {
+          "theme": "Deep learning",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"deep learning\"",
+            "sample": 1200,
+            "seed": 237,
+            "per_page": 200,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi,language,referenced_works_count,fwci,is_retracted"
+          },
+          "returned_rows": 1200,
+          "unique_ids": 1200,
+          "pages": [
+            {
+              "checkpoint": "q05-p01.json.gz",
+              "retrieved_utc": "2026-12-16T22:45:48+00:00",
+              "rows": 200,
+              "sha256": "d2cfe95cbd6dc07e93ad26ff7e09f833ae9f7dfe066cb3c7458c6bf9c2272ab5"
+            },
+            {
+              "checkpoint": "q05-p02.json.gz",
+              "retrieved_utc": "2026-12-16T22:45:52+00:00",
+              "rows": 200,
+              "sha256": "b6e25e7b1bffd5eadac135b038efc166ca889c1584208c1d02105f1b1c178858"
+            },
+            {
+              "checkpoint": "q05-p03.json.gz",
+              "retrieved_utc": "2026-12-16T22:45:56+00:00",
+              "rows": 200,
+              "sha256": "b2352184c3e66eb35b27ded806c4d7b75b7c3ce95cc97b0f59bd90fc8c0ce44d"
+            },
+            {
+              "checkpoint": "q05-p04.json.gz",
+              "retrieved_utc": "2026-12-16T22:45:59+00:00",
+              "rows": 200,
+              "sha256": "ddb13bf2bad5c74c01058b6633fddf81b26e4afd3bd1cdc10b75b474f99bf4d2"
+            },
+            {
+              "checkpoint": "q05-p05.json.gz",
+              "retrieved_utc": "2026-12-16T22:46:03+00:00",
+              "rows": 200,
+              "sha256": "8ad32cfd9ecec62a5df9a9f3531c61898da61ce57c893ee48e3276da4156ed36"
+            },
+            {
+              "checkpoint": "q05-p06.json.gz",
+              "retrieved_utc": "2026-12-16T22:46:07+00:00",
+              "rows": 200,
+              "sha256": "6542998af1114473d60567ab2b1a9e8a58c8549febfc9a1706944c4e4d05d10c"
+            }
+          ]
+        },
+        {
+          "theme": "Machine learning",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"machine learning\"",
+            "sample": 1200,
+            "seed": 237,
+            "per_page": 200,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi,language,referenced_works_count,fwci,is_retracted"
+          },
+          "returned_rows": 1200,
+          "unique_ids": 1200,
+          "pages": [
+            {
+              "checkpoint": "q06-p01.json.gz",
+              "retrieved_utc": "2026-12-16T22:46:11+00:00",
+              "rows": 200,
+              "sha256": "e2da167d130015c7dcf387e06373abb8eb90e8a2d78b222ec14bb8c74827e9f4"
+            },
+            {
+              "checkpoint": "q06-p02.json.gz",
+              "retrieved_utc": "2026-12-16T22:46:15+00:00",
+              "rows": 200,
+              "sha256": "9f202af08f0f7e7dadacf0ffce464fa2a81617df34da01ed4b323e0cbf457e61"
+            },
+            {
+              "checkpoint": "q06-p03.json.gz",
+              "retrieved_utc": "2026-12-16T22:46:19+00:00",
+              "rows": 200,
+              "sha256": "e0b3dd329f797071461a6d95631791763e8dfdf27832fb2c817bcd75dfdcf8ba"
+            },
+            {
+              "checkpoint": "q06-p04.json.gz",
+              "retrieved_utc": "2026-12-16T22:46:23+00:00",
+              "rows": 200,
+              "sha256": "1a077ff24a4b53af056a14d211159bd5c561d07261065e502d7ea888169aa052"
+            },
+            {
+              "checkpoint": "q06-p05.json.gz",
+              "retrieved_utc": "2026-12-16T22:46:28+00:00",
+              "rows": 200,
+              "sha256": "aec255a5e83aaaaa3e2c8f1cf44ee51632f97b82abb9de45b593b1d39906ceec"
+            },
+            {
+              "checkpoint": "q06-p06.json.gz",
+              "retrieved_utc": "2026-12-16T22:46:32+00:00",
+              "rows": 200,
+              "sha256": "ea72f4b0ea47cc8f56b38586b81c62d4ce3bc49b477d14940e95c23e0d4e9e2c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 491,
+      "max_hits_per_search": 2600,
+      "queries": [
+        {
+          "theme": "AI agents",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"AI agents\" OR \"agentic AI\"",
+            "sample": 2600,
+            "seed": 491,
+            "per_page": 200,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi,language,referenced_works_count,fwci,is_retracted"
+          },
+          "returned_rows": 1406,
+          "unique_ids": 1406,
+          "pages": [
+            {
+              "checkpoint": "q01-p01.json.gz",
+              "retrieved_utc": "2026-12-20T22:22:14+00:00",
+              "rows": 200,
+              "sha256": "d96dee4fcdf5197157b967d138a2e5b237e3d2725048382cf7c11ea936531c5f"
+            },
+            {
+              "checkpoint": "q01-p02.json.gz",
+              "retrieved_utc": "2026-12-20T22:22:20+00:00",
+              "rows": 200,
+              "sha256": "28fcc1f704dcb03ca6be4d2661b8a8f7dcd632a51bcf311905f04a2ce4535b5f"
+            },
+            {
+              "checkpoint": "q01-p03.json.gz",
+              "retrieved_utc": "2026-12-20T22:22:24+00:00",
+              "rows": 200,
+              "sha256": "1b9424fcb330a1dea8b92d0241826e2218c7ae9f3301db6f01bf97ecd25b9515"
+            },
+            {
+              "checkpoint": "q01-p04.json.gz",
+              "retrieved_utc": "2026-12-20T22:22:29+00:00",
+              "rows": 200,
+              "sha256": "2e31b59598bef190dac036f46ffdd21820a3b4daf03487727c99c2e68572f9b2"
+            },
+            {
+              "checkpoint": "q01-p05.json.gz",
+              "retrieved_utc": "2026-12-20T22:22:35+00:00",
+              "rows": 200,
+              "sha256": "060c7ebd94d322cf1f0adb874314c9eb878d66b25d3244fe52da4bde7677427f"
+            },
+            {
+              "checkpoint": "q01-p06.json.gz",
+              "retrieved_utc": "2026-12-20T22:22:41+00:00",
+              "rows": 200,
+              "sha256": "d4701bcd69509457eec7b5eec6138d3600e04561ccc17fdedf9eb017b46879d9"
+            },
+            {
+              "checkpoint": "q01-p07.json.gz",
+              "retrieved_utc": "2026-12-20T22:22:47+00:00",
+              "rows": 200,
+              "sha256": "a1242406e39a840a98f1a46a932d575f8e1d53c3bfc01cc75651f9fb4422c188"
+            },
+            {
+              "checkpoint": "q01-p08.json.gz",
+              "retrieved_utc": "2026-12-20T22:22:50+00:00",
+              "rows": 6,
+              "sha256": "b1f51396111482e47dfdc49b5620f4eb1e58b00e9872f2729d97a047b80cab11"
+            }
+          ]
+        },
+        {
+          "theme": "LLMs",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"large language models\"",
+            "sample": 2600,
+            "seed": 491,
+            "per_page": 200,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi,language,referenced_works_count,fwci,is_retracted"
+          },
+          "returned_rows": 2600,
+          "unique_ids": 2600,
+          "pages": [
+            {
+              "checkpoint": "q02-p01.json.gz",
+              "retrieved_utc": "2026-12-20T22:22:55+00:00",
+              "rows": 200,
+              "sha256": "0ea759eedf49ab6899ab1f0778998af6aff817299e2ef423c368c0aa1c5a5149"
+            },
+            {
+              "checkpoint": "q02-p02.json.gz",
+              "retrieved_utc": "2026-12-20T22:22:59+00:00",
+              "rows": 200,
+              "sha256": "9685032853c06273c0fd05e0a976c80db0ff5406592ca7966a64911cf93aaaff"
+            },
+            {
+              "checkpoint": "q02-p03.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:04+00:00",
+              "rows": 200,
+              "sha256": "7736a4c47ce734c5f9562388702865cff4dff743123e32633ab8e07dd5b9027e"
+            },
+            {
+              "checkpoint": "q02-p04.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:09+00:00",
+              "rows": 200,
+              "sha256": "8b3db1c6105c3659a388fb0c84fa0fae49eeb7ff6fe31fa7d665cb74c95ee9bf"
+            },
+            {
+              "checkpoint": "q02-p05.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:17+00:00",
+              "rows": 200,
+              "sha256": "dbbbb033b2eea7464d834dd9e6b1522b8de33680748a265390bd5e38de42e127"
+            },
+            {
+              "checkpoint": "q02-p06.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:22+00:00",
+              "rows": 200,
+              "sha256": "5a1a90937916ad6ca686800ae0fbca2a612d382587f3da3a74124fcee3b07dd2"
+            },
+            {
+              "checkpoint": "q02-p07.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:28+00:00",
+              "rows": 200,
+              "sha256": "cb1e1bc61ddbcf9c7f553bea0b95733dd457e6a4692fbe26f8cd178f8bbaedc9"
+            },
+            {
+              "checkpoint": "q02-p08.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:33+00:00",
+              "rows": 200,
+              "sha256": "3e99bc2de0e0ebb350103ee6d58e486adec481ae31328fc563924e83e6cf08d2"
+            },
+            {
+              "checkpoint": "q02-p09.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:40+00:00",
+              "rows": 200,
+              "sha256": "3759ef901e497e03f5269c0812a68dd5ad25bfeacc7bc4bddf9f62dc2c6b7e0b"
+            },
+            {
+              "checkpoint": "q02-p10.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:05+00:00",
+              "rows": 200,
+              "sha256": "4dafb94f32ff3bf3e2f2567de6f27e3244315312820f4471273868ce6df953d9"
+            },
+            {
+              "checkpoint": "q02-p11.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:11+00:00",
+              "rows": 200,
+              "sha256": "63fb14d1aecc46666aafde0f2186c82dbeaf2a39d28e09f9671e61eab9cd870f"
+            },
+            {
+              "checkpoint": "q02-p12.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:18+00:00",
+              "rows": 200,
+              "sha256": "6b24e3c09fe6534f0f2dffffa9ddba619f251e654daac475063b2aade2c75269"
+            },
+            {
+              "checkpoint": "q02-p13.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:23+00:00",
+              "rows": 200,
+              "sha256": "770440d343ee6d92e53bf9f6dadc52cfb056a52cb7464e4cad7e9545ea868aab"
+            }
+          ]
+        },
+        {
+          "theme": "Explainable AI",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"explainable AI\" OR \"explainable artificial intelligence\" OR \"XAI\"",
+            "sample": 2600,
+            "seed": 491,
+            "per_page": 200,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi,language,referenced_works_count,fwci,is_retracted"
+          },
+          "returned_rows": 2600,
+          "unique_ids": 2600,
+          "pages": [
+            {
+              "checkpoint": "q03-p01.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:27+00:00",
+              "rows": 200,
+              "sha256": "a4a1ac51bef429dc710d52d346fb0e8cc6a87c23ae3419ccfb2889b89c87474f"
+            },
+            {
+              "checkpoint": "q03-p02.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:33+00:00",
+              "rows": 200,
+              "sha256": "73ed07a0f9ee4f3d094f4457c16b9f801ac3c798808fbdff0162f31afe2036ac"
+            },
+            {
+              "checkpoint": "q03-p03.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:38+00:00",
+              "rows": 200,
+              "sha256": "c861049951161a4395140f1158b4235a540b1acc569ff18aa9431369739a3772"
+            },
+            {
+              "checkpoint": "q03-p04.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:45+00:00",
+              "rows": 200,
+              "sha256": "4cf59b0108d36754172b209ed2481b0cd4bd22a71eba89340977bc8cb6fc4337"
+            },
+            {
+              "checkpoint": "q03-p05.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:50+00:00",
+              "rows": 200,
+              "sha256": "c52dd6c73f71bc6a318662f5af8c3f691e6f2df0ffbd1164dcbd885bb34d16fa"
+            },
+            {
+              "checkpoint": "q03-p06.json.gz",
+              "retrieved_utc": "2026-12-20T22:25:05+00:00",
+              "rows": 200,
+              "sha256": "18334826c7194da7c7b1d74808a07e46ed5a70da28bcaac6eb07d2fa16831c91"
+            },
+            {
+              "checkpoint": "q03-p07.json.gz",
+              "retrieved_utc": "2026-12-20T22:25:13+00:00",
+              "rows": 200,
+              "sha256": "bd0c9503b989ad4f114e768aafc1e6706e7df9342971f3b5381b24e7f52f058c"
+            },
+            {
+              "checkpoint": "q03-p08.json.gz",
+              "retrieved_utc": "2026-12-20T22:25:19+00:00",
+              "rows": 200,
+              "sha256": "2a02d8a5ee3a97f4891befdf44892546fd0c628a6f9df614394291435f173b47"
+            },
+            {
+              "checkpoint": "q03-p09.json.gz",
+              "retrieved_utc": "2026-12-20T22:25:24+00:00",
+              "rows": 200,
+              "sha256": "0d050d031e9e595a182526d1ddfa95028a90d215d0ccaec3c63464358bc433c2"
+            },
+            {
+              "checkpoint": "q03-p10.json.gz",
+              "retrieved_utc": "2026-12-20T22:25:32+00:00",
+              "rows": 200,
+              "sha256": "3094e811eb08597ab53e4a2fe3fdc876eecda90a546ed848bb38df1660509027"
+            },
+            {
+              "checkpoint": "q03-p11.json.gz",
+              "retrieved_utc": "2026-12-20T22:25:36+00:00",
+              "rows": 200,
+              "sha256": "c027c684608bf794c298b9ac57b1c0c5fcd2c600f0aac134a6d68bb0b6c1302f"
+            },
+            {
+              "checkpoint": "q03-p12.json.gz",
+              "retrieved_utc": "2026-12-20T22:25:42+00:00",
+              "rows": 200,
+              "sha256": "74e5676a9c46e2df210dd2d76af8c70c0ed6331f50e71414c41b4581400eb505"
+            },
+            {
+              "checkpoint": "q03-p13.json.gz",
+              "retrieved_utc": "2026-12-20T22:25:50+00:00",
+              "rows": 200,
+              "sha256": "99e6a7e23d8326baca700356d447ab50eb7caf5ca8958810a06d83710e6769fa"
+            }
+          ]
+        },
+        {
+          "theme": "Computer vision",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"computer vision\"",
+            "sample": 2600,
+            "seed": 491,
+            "per_page": 200,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi,language,referenced_works_count,fwci,is_retracted"
+          },
+          "returned_rows": 2600,
+          "unique_ids": 2600,
+          "pages": [
+            {
+              "checkpoint": "q04-p01.json.gz",
+              "retrieved_utc": "2026-12-20T22:25:25+00:00",
+              "rows": 200,
+              "sha256": "8a262917f73c78fb8cb2046b9457ff0bdf0441a28fe2f41dfea2c4e20cd1b805"
+            },
+            {
+              "checkpoint": "q04-p02.json.gz",
+              "retrieved_utc": "2026-12-20T22:25:32+00:00",
+              "rows": 200,
+              "sha256": "88db4da7376a0fd41306e256325be4da8db2f64ba585b2958b57f45c5f1aab8f"
+            },
+            {
+              "checkpoint": "q04-p03.json.gz",
+              "retrieved_utc": "2026-12-20T22:25:41+00:00",
+              "rows": 200,
+              "sha256": "2da90f1fed9c39d58473429f3cad30dafbe11942cfac6648217d5eea4131c499"
+            },
+            {
+              "checkpoint": "q04-p04.json.gz",
+              "retrieved_utc": "2026-12-20T22:25:49+00:00",
+              "rows": 200,
+              "sha256": "784c31ec86549bfab8afcb51e8c5815fcc442b3ff74de6b7c1cb4113e97fd8fc"
+            },
+            {
+              "checkpoint": "q04-p05.json.gz",
+              "retrieved_utc": "2026-12-20T22:25:54+00:00",
+              "rows": 200,
+              "sha256": "4ec456043300113e1baf0e1d24e89e9927f6daa944a8a8135955c4ba6aad1228"
+            },
+            {
+              "checkpoint": "q04-p06.json.gz",
+              "retrieved_utc": "2026-12-20T22:26:01+00:00",
+              "rows": 200,
+              "sha256": "ca39e67659bb8379f0c310296022531464bd3d8c7398f18f24207b17a3b5022c"
+            },
+            {
+              "checkpoint": "q04-p07.json.gz",
+              "retrieved_utc": "2026-12-20T22:26:06+00:00",
+              "rows": 200,
+              "sha256": "50221a1e6e56acfd2c4deb17a3d3292df072185362926e31005eafc765b2ba34"
+            },
+            {
+              "checkpoint": "q04-p08.json.gz",
+              "retrieved_utc": "2026-12-20T22:26:11+00:00",
+              "rows": 200,
+              "sha256": "63a7c99b8e2c57df6f13343c3df08c01bdc83a31c69b72f19596b212981be597"
+            },
+            {
+              "checkpoint": "q04-p09.json.gz",
+              "retrieved_utc": "2026-12-20T22:26:28+00:00",
+              "rows": 200,
+              "sha256": "211d21086a4c95dacb4935cdb7c99a5cc7adc36905ab558a54bc01d422387d2d"
+            },
+            {
+              "checkpoint": "q04-p10.json.gz",
+              "retrieved_utc": "2026-12-20T22:26:32+00:00",
+              "rows": 200,
+              "sha256": "793f23742bfc6ea021805f7ab4ac442d8df085d67fe18129959ee662ef2e38b9"
+            },
+            {
+              "checkpoint": "q04-p11.json.gz",
+              "retrieved_utc": "2026-12-20T22:26:36+00:00",
+              "rows": 200,
+              "sha256": "bc0b1bcb521adea4ec8c74611364ba55ad2ff8b7fb0ac9e2d87a2aa220afbf91"
+            },
+            {
+              "checkpoint": "q04-p12.json.gz",
+              "retrieved_utc": "2026-12-20T22:26:40+00:00",
+              "rows": 200,
+              "sha256": "b50f13751b71ce3dcdeee3b9d4bd831107a209d0bfefb6cff73f6c17dc420c9e"
+            },
+            {
+              "checkpoint": "q04-p13.json.gz",
+              "retrieved_utc": "2026-12-20T22:26:45+00:00",
+              "rows": 200,
+              "sha256": "b24412c6740d60bee5c57d093d5a29cc0fafbbc00c1b648e6df7a34b222e4785"
+            }
+          ]
+        },
+        {
+          "theme": "Deep learning",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"deep learning\"",
+            "sample": 2600,
+            "seed": 491,
+            "per_page": 200,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi,language,referenced_works_count,fwci,is_retracted"
+          },
+          "returned_rows": 2600,
+          "unique_ids": 2600,
+          "pages": [
+            {
+              "checkpoint": "q05-p01.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:04+00:00",
+              "rows": 200,
+              "sha256": "d72a47b1052e16188870d92ad73c321887489b352ac8092443e2b17edfeaad39"
+            },
+            {
+              "checkpoint": "q05-p02.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:09+00:00",
+              "rows": 200,
+              "sha256": "df60ab5b4c8b0ef94013a87b40223a795e901061c2cd566b168a34b2411e743f"
+            },
+            {
+              "checkpoint": "q05-p03.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:14+00:00",
+              "rows": 200,
+              "sha256": "98580af675365b87daaa844cb4861308f15b23778ced9cffb7aa323fea484963"
+            },
+            {
+              "checkpoint": "q05-p04.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:19+00:00",
+              "rows": 200,
+              "sha256": "e9990d46a7cfc6a19a6d23fb4ba5319a69c971727576b11aff0e9c6436681bd4"
+            },
+            {
+              "checkpoint": "q05-p05.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:26+00:00",
+              "rows": 200,
+              "sha256": "5b3bc2cf36f303efa82d0bad0e12e3a93eab94cc73a6dd890c3dd0ad83c0659d"
+            },
+            {
+              "checkpoint": "q05-p06.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:31+00:00",
+              "rows": 200,
+              "sha256": "bfb95a72a6f997027fbb43dda5434bf124d4259b658517d4426dbeaa360deaf1"
+            },
+            {
+              "checkpoint": "q05-p07.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:36+00:00",
+              "rows": 200,
+              "sha256": "fc8165cc95304970b34c9db152919ccf7df88585e830e590aa04623d49a048d1"
+            },
+            {
+              "checkpoint": "q05-p08.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:41+00:00",
+              "rows": 200,
+              "sha256": "8b908aa6962c05a3cc38823845aa42ff93db2bc813d91b5bcdc9a60ab688e9c3"
+            },
+            {
+              "checkpoint": "q05-p09.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:45+00:00",
+              "rows": 200,
+              "sha256": "8c5a392830a9455277f616144096100e209c585ff845a48e783b354a3358c0db"
+            },
+            {
+              "checkpoint": "q05-p10.json.gz",
+              "retrieved_utc": "2026-12-20T22:24:50+00:00",
+              "rows": 200,
+              "sha256": "1cfb02756b9d7362b46f7137519f17e5db3e34d317265cded706ac49544938b5"
+            },
+            {
+              "checkpoint": "q05-p11.json.gz",
+              "retrieved_utc": "2026-12-20T22:25:08+00:00",
+              "rows": 200,
+              "sha256": "33ec11b45d9b8fd633fffb339ca2de9db0d2e6a3b0b98195b41a4dcde037f515"
+            },
+            {
+              "checkpoint": "q05-p12.json.gz",
+              "retrieved_utc": "2026-12-20T22:25:15+00:00",
+              "rows": 200,
+              "sha256": "132c5040a9a826d8b9cdc0f1f56d7a3e699b50c21a1492b33a57350768a34f32"
+            },
+            {
+              "checkpoint": "q05-p13.json.gz",
+              "retrieved_utc": "2026-12-20T22:25:19+00:00",
+              "rows": 200,
+              "sha256": "f0695475ef56cbe45f3749e5b43ea9ef8e7d4832cd7a9c05333920930a6c5335"
+            }
+          ]
+        },
+        {
+          "theme": "Machine learning",
+          "parameters_page_one": {
+            "filter": "from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article|review,title.search:\"machine learning\"",
+            "sample": 2600,
+            "seed": 491,
+            "per_page": 200,
+            "page": 1,
+            "select": "id,title,publication_date,publication_year,cited_by_count,primary_topic,topics,primary_location,authorships,open_access,type,doi,language,referenced_works_count,fwci,is_retracted"
+          },
+          "returned_rows": 2600,
+          "unique_ids": 2600,
+          "pages": [
+            {
+              "checkpoint": "q06-p01.json.gz",
+              "retrieved_utc": "2026-12-20T22:22:47+00:00",
+              "rows": 200,
+              "sha256": "ccc48de667f060f78af1cc0286b8b54f551a07f0460856f821aeeab879ec4554"
+            },
+            {
+              "checkpoint": "q06-p02.json.gz",
+              "retrieved_utc": "2026-12-20T22:22:51+00:00",
+              "rows": 200,
+              "sha256": "62ffdea83fc491d43ef3eae0b976edab6fa8403e796677fa8645f22569425d00"
+            },
+            {
+              "checkpoint": "q06-p03.json.gz",
+              "retrieved_utc": "2026-12-20T22:22:57+00:00",
+              "rows": 200,
+              "sha256": "a261f38c951fea7ec38c6bd4992a6af10c87d044546a831f8669b5f27c05a208"
+            },
+            {
+              "checkpoint": "q06-p04.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:03+00:00",
+              "rows": 200,
+              "sha256": "1391981afb2fcf29fabab87a3d4c0fe53ffc27b7dcffebc671586a2bdeb2cc52"
+            },
+            {
+              "checkpoint": "q06-p05.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:07+00:00",
+              "rows": 200,
+              "sha256": "c92532ed4eb02064cb96d132806f069b68094e0c6c0a77925cb39189e0c28c48"
+            },
+            {
+              "checkpoint": "q06-p06.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:11+00:00",
+              "rows": 200,
+              "sha256": "47fefc3344ddb62d988d97fafca449a176d725c9a3d512e4a8d021e608f30bfd"
+            },
+            {
+              "checkpoint": "q06-p07.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:16+00:00",
+              "rows": 200,
+              "sha256": "9c87f1a610fbb8675ed2e54c278d3017fbc60d08ca71b0c89bc2de70394cfb39"
+            },
+            {
+              "checkpoint": "q06-p08.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:21+00:00",
+              "rows": 200,
+              "sha256": "9dd26e51a00a3bd58eb86de79d9e68a655c6a7b6b6ee31ffe4184ca8e6278e85"
+            },
+            {
+              "checkpoint": "q06-p09.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:26+00:00",
+              "rows": 200,
+              "sha256": "29e71190c46132adfee81cc5939d85217bc4ed5130a5dfa1ad37fb8780434003"
+            },
+            {
+              "checkpoint": "q06-p10.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:32+00:00",
+              "rows": 200,
+              "sha256": "9a7448c9bc4cb07111cafd5318ffff3858247d214d60110bb1bfa0d5ebfa2780"
+            },
+            {
+              "checkpoint": "q06-p11.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:37+00:00",
+              "rows": 200,
+              "sha256": "e23150c1b332988289c687f5e93802f886535b14650796b101b7a06d50a85fa4"
+            },
+            {
+              "checkpoint": "q06-p12.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:53+00:00",
+              "rows": 200,
+              "sha256": "4ac246b3824fb14669ea28f09ae384a50ec4651dce469f9052bc1be1e53a149b"
+            },
+            {
+              "checkpoint": "q06-p13.json.gz",
+              "retrieved_utc": "2026-12-20T22:23:58+00:00",
+              "rows": 200,
+              "sha256": "7a17239fcb07cff9bc82e79f57d9f9d37798fe25a0f1cf68ccaef2bce1b2da02"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "theme_assignment": "Original records and links retained exactly. Ignore repeat IDs from pass three against the original. For new IDs use first sampled theme in query order, record all pass-three matches.",
+  "deduplication": "Original ID wins in full. For new works preserve first available scalar and union unique links.",
+  "nulls": "Blank means unavailable. New OpenAlex metadata fields are generally blank for baseline-only records from the old, compact snapshot.",
+  "listed_author_count": "Count of authorships returned by OpenAlex; very large author lists can be incomplete.",
+  "affiliation_geography": "Based on observed institutional affiliations, not author nationality. Missing affiliations limit coverage.",
+  "publications_columns": [
+    "work_id",
+    "title",
+    "publication_date",
+    "publication_year",
+    "work_type",
+    "venue",
+    "citations",
+    "primary_topic",
+    "oa_status",
+    "theme",
+    "doi",
+    "openalex_url",
+    "country_count",
+    "matched_themes",
+    "primary_topic_id",
+    "primary_field",
+    "primary_subfield",
+    "primary_domain",
+    "publication_month",
+    "listed_author_count",
+    "topic_count",
+    "institution_count",
+    "query_theme_count",
+    "collaboration_scope",
+    "language",
+    "reference_count",
+    "fwci",
+    "oa_route",
+    "venue_type",
+    "venue_id"
+  ],
+  "row_counts": {
+    "publications": 22096,
+    "publication_topics": 66267,
+    "publication_affiliations": 45196,
+    "country_pairs": 12150
+  },
+  "feature_coverage": {
+    "work_id": 22096,
+    "title": 22096,
+    "publication_date": 22096,
+    "publication_year": 22096,
+    "work_type": 22096,
+    "venue": 21592,
+    "citations": 22096,
+    "primary_topic": 22089,
+    "oa_status": 22096,
+    "theme": 22096,
+    "doi": 20672,
+    "openalex_url": 22096,
+    "country_count": 22096,
+    "matched_themes": 22096,
+    "primary_topic_id": 22089,
+    "primary_field": 22089,
+    "primary_subfield": 18363,
+    "primary_domain": 18363,
+    "publication_month": 22096,
+    "listed_author_count": 21890,
+    "topic_count": 22096,
+    "institution_count": 22096,
+    "query_theme_count": 22096,
+    "collaboration_scope": 22096,
+    "language": 18367,
+    "reference_count": 18368,
+    "fwci": 18363,
+    "oa_route": 18368,
+    "venue_type": 17937,
+    "venue_id": 17937
+  },
+  "csv_sha256": {
+    "country_pairs.csv": "191d9a544a4a4ae1ffe2f7c2fa38436f502b0a374ca1cddb342a29fe1f174160",
+    "publications.csv": "fb16f1ba8364862f2058876611da482b946478746cba59c1f53257e48f2b3912",
+    "publication_affiliations.csv": "679c871480690d64f1f0f49450845d77212aa79e2c131c4561ded81130ca1df3",
+    "publication_topics.csv": "49db3ee742ecd48e091fadc6bafbdf98873ee0756cb7a7abc5818a7342f6db87"
+  },
+  "added": 11222
+}
