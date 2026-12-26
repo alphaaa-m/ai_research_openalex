@@ -102,8 +102,9 @@ function areasPage() {
 
 function collaborationPage() {
   const known=selected.filter(p=>p.countries.length>0).length;
+  const showInstitutions=ready.has('institutions');
   const pairs=groupBy(rowsFor('pairs'),'pairs').map(([name,rows])=>{
-    const tip=`${name}\nPapers   ${format(rows.length)}\nCitations   ${format(sumCitations(rows))}\nInstitutions   ${format(new Set(rows.flatMap(p=>p.institutions)).size)}`;
+    const tip=`${name}\nPapers   ${format(rows.length)}\nCitations   ${format(sumCitations(rows))}${showInstitutions?'\nInstitutions   '+format(new Set(rows.flatMap(p=>p.institutions)).size):''}`;
     return {name,n:rows.length,tip};
   });
   const bars=pairs.map(({name,n,tip})=>`<button class="pair" ${pick('pairs','pairs',name,tip)}>
@@ -111,7 +112,7 @@ function collaborationPage() {
   const countries=groupBy(rowsFor('countries'),'countries').filter(([country])=>!state.countries || state.countries.has(country))
     .map(([name,rows])=>[name,rows.length,multiCountry(rows)]);
   const countryFilter=selection?.key==='countries'?selection.values:state.countries;
-  const institutions=groupBy(rowsFor('institutions'),'institutions',countryFilter)
+  const institutions=!showInstitutions?[]:groupBy(rowsFor('institutions'),'institutions',countryFilter)
     .map(([id,rows])=>[data.institutions[id],rows.length,sumCitations(rows),id]);
   return heading('International Collaboration',690)
     +slicer([716,18,163,80],'year')+slicer([891,18,237,80],'area')+slicer([1140,18,275,80],'countries')
@@ -119,14 +120,14 @@ function collaborationPage() {
     +metric([710,113,344,106],'International % (country known)',percent(multiCountry(selected),known),28,true)
     +metric([1068,113,347,106],'Papers with country data',format(known),28)
     +grid([710,233,705,232],'Papers by country of affiliation','countries','countries',['Country','Papers','International papers'],[245,145,174],countries)
-    +grid([710,479,705,242],'Papers and citations by institution','institutions','institutions',['Institution','Papers','Citations'],[356,125,130],institutions,{id:3})
+    +(!showInstitutions?loadingPanel([710,479,705,242],'institutions'):grid([710,479,705,242],'Papers and citations by institution','institutions','institutions',['Institution','Papers','Citations'],[356,125,130],institutions,{id:3}))
     +box([25,631,670,90],'explain muted','A paper with three countries has three pairs. The country filter keeps all three, even the pair without the selected country.');
 }
 
 function paperGrid(access) {
-  const items=rowsFor('papers').map(p=>access?[p.title,p.id,p.access,p.citations]:[p.title,p.id,p.citations]);
-  if(access) return grid([718,455,697,267],'Access and citations by paper','papers','id',['Title','Paper ID','Access','Citations'],[310,133,90,86],items,{sort:3,id:1});
-  return grid([851,424,564,297],'Most cited papers','papers','id',['Title','Paper ID','Citations'],[289,127,86],items,{sort:2,id:1});
+  const items=rowsFor('papers').map(p=>access?[p.title,p.id,p.access,p.citations,p.rank]:[p.title,p.id,p.citations,p.rank]);
+  if(access) return grid([718,455,697,267],'Access and citations by paper','papers','rank',['Title','Paper ID','Access','Citations'],[310,133,90,86],items,{sort:3,id:4});
+  return grid([851,424,564,297],'Most cited papers','papers','rank',['Title','Paper ID','Citations'],[289,127,86],items,{sort:2,id:3});
 }
 
 function citationsPage() {
@@ -154,6 +155,6 @@ function accessPage() {
     +metric([990,113,424,156],'Open access Percentage',percent(open,filtered.length),32)
     +metric([990,283,206,156],'Total Open Access Papers',format(countOpen(selected)),32,true)
     +metric([1210,283,206,156],'Closed works',format(filtered.length-open),32,true)
-    +grid([25,454,678,267],'Sources with the most papers','sources','source',['Source','Papers','Open (%)'],[365,112,115],summarize('sources','source'),{percent:2})
+    +(!ready.has('sources')?loadingPanel([25,454,678,267],'sources'):grid([25,454,678,267],'Sources with the most papers','sources','source',['Source','Papers','Open (%)'],[365,112,115],summarize('sources','source'),{percent:2}))
     +paperGrid(true);
 }

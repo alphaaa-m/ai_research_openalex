@@ -60,7 +60,9 @@ From the project root, serve the included dashboard with Python 3.10 or newer.
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Open [localhost:8000](http://127.0.0.1:8000/) in a modern browser with gzip DecompressionStream support. After editing the CSVs, run `python python/build_dashboard.py` and reload. GitHub Pages serves the checked-in `docs/` directory on `main`. Commit the rebuilt `docs/research.json.gz` when publishing data changes.
+Open [localhost:8000](http://127.0.0.1:8000/) in a modern browser with gzip DecompressionStream support. After editing the CSVs, run `python python/build_dashboard.py` and reload. GitHub Pages serves the checked-in `docs/` directory on `main`. Commit the rebuilt `docs/data/` directory, including its generated index, when publishing data changes.
+
+The charts use a 47 KB compressed summary of all 22,096 papers. Topics, affiliations and sources load only on pages that need them. Paper titles load in batches as you scroll. Searching, sorting by title or ID, and exporting a CSV can fetch more batches. The browser reuses unchanged data files between visits when its cache is available.
 
 For the full Power BI experience, download `ai_research.pbix` and open it in Power BI Desktop. To refresh on another machine, download the four CSVs and set **Transform data → Edit parameters → DataFolder** to the absolute path of their containing folder.
 

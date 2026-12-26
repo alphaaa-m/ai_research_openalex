@@ -167,8 +167,8 @@ function treemap(rows) {
       const length=size/span;
       const left=x+(vertical?0:offset),top=y+(vertical?offset:0);
       const tw=vertical?span:length,th=vertical?length:span;
-      const topics=new Set(group.flatMap(p=>p.topics));
-      const tip=`${name}\nPapers   ${format(group.length)}\nResearch topics   ${format(topics.size)}\nCitations   ${format(sumCitations(group))}`;
+      const topics=ready.has('topics')?format(new Set(group.flatMap(p=>p.topics)).size):'Loading…';
+      const tip=`${name}\nPapers   ${format(group.length)}\nResearch topics   ${topics}\nCitations   ${format(sumCitations(group))}`;
       const chars=Math.floor((tw-9)/8);
       const caption=name.length>chars ? name.slice(0,Math.max(0,chars-1))+'…' : name;
       const count=group.length>=1000 ? Math.round(group.length/1000)+'K':format(group.length);

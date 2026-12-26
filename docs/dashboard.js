@@ -10,7 +10,7 @@ const countOpen = rows => rows.filter(p => p.access === 'Open').length;
 const multiCountry = rows => rows.filter(p => p.countries.length > 1).length;
 const blank='—', empty='<div class="empty">No matching papers</div>';
 const pageSize=8;
-let data, selected=[], filtered=[], matches, offset=0, sortBy='citations', descending=true;
+let selected=[], filtered=[], matches, offset=0, sortBy='citations', descending=true;
 let page, state, selection, choices=[], grids={};
 const filtersByPage=pages.map(()=>({}));
 const sorting={};
@@ -70,6 +70,7 @@ function selectMark({component,key,value},multi) {
 
 const displayName=(key,value)=>key==='topics'?data.topics[value]:value||'(Blank)';
 function slicer(rect,key) {
+  if(key==='topics'&&!ready.has('topics')) return loadingPanel(rect,'topics');
   const values=state[key];
   const caption=!values?'All':values.size>1?'Multiple selections':displayName(key,[...values][0]);
   const clear=values?`<button class="clear" aria-label="Clear ${dimensions[key]}" data-clear="${key}">×</button>`:'';
@@ -130,16 +131,25 @@ function grid(rect,title,component,key,columns,widths,rows,options={}) {
     order=sorting[sortKey]={index,asc:index===0||!!options.asc};
   }
   const {index,asc}=order;
+  // The snapshot is already ordered by citation count, then title.
   rows.sort((a,b)=>{
     const x=a[index],y=b[index];
     const result=typeof x==='string'?x.localeCompare(y):x-y;
-    return result*(asc?1:-1)||String(a[0]).localeCompare(String(b[0]));
+    return result*(asc?1:-1)||(component==='papers'?a.at(-1)-b.at(-1):String(a[0]).localeCompare(String(b[0])));
   });
   const max=rows.reduce((m,row)=>options.matrix?Math.max(m,...row.slice(1)):Math.max(m,Number(row[1])||0),1e-9);
   const header=columns.map((name,i)=>`<th ${i===index?'aria-sort="'+(asc?'ascending':'descending')+'"':''}>
     <button data-grid="${component}" data-index="${i}">${escapeHTML(name)}</button></th>`).join('');
   function rowHTML(row) {
     const value=row[options.id??0];
+    if(component==='papers') {
+      const paper=data.papers[value];
+      if(paper.title===undefined) {
+        return `<tr data-paper="${value}"><td colspan="2">Loading paper…</td>${row.slice(2,-1).map(v=>'<td class="numeric">'+escapeHTML(format(v))+'</td>').join('')}</tr>`;
+      }
+      row[0]=paper.title;
+      row[1]=paper.id;
+    }
     const tip=columns.map((col,i)=>`${col}   ${display(row[i],i)}`).join('\n');
     function display(v,i) {
       if(v==null) return '';
@@ -169,7 +179,10 @@ function loadBatch(el,count=60) {
   const grid=grids[el.dataset.scroll];
   if(!grid) return;
   const body=el.querySelector('tbody'), start=body.rows.length;
-  if(start<grid.rows.length) body.insertAdjacentHTML('beforeend',grid.rows.slice(start,start+count).map(grid.rowHTML).join(''));
+  if(start<grid.rows.length) {
+    body.insertAdjacentHTML('beforeend',grid.rows.slice(start,start+count).map(grid.rowHTML).join(''));
+    if(el.dataset.scroll==='papers') watchPapers();
+  }
 }
 document.addEventListener('scroll',e=>{
   const el=e.target;
@@ -177,20 +190,65 @@ document.addEventListener('scroll',e=>{
   if(el.matches?.('.grid')&&el.scrollHeight-el.scrollTop-el.clientHeight<250) loadBatch(el);
 },true);
 
+// Load title blocks only when their rows approach the visible table.
+const visiblePapers=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries) {
+    if(!isIntersecting||!target.isConnected) continue;
+    visiblePapers.unobserve(target);
+    const paper=data.papers[Number(target.dataset.paper)];
+    const grid=grids.papers;
+    const row=grid.rows[target.sectionRowIndex];
+    titlesFor([paper]).then(()=>{
+      if(target.isConnected&&grids.papers===grid) target.outerHTML=grid.rowHTML(row);
+    }).catch(()=>{
+      target.cells[0].innerHTML='<button data-retry>Retry loading paper</button>';
+    });
+  }
+},{rootMargin:'180px'});
+function watchPapers() {
+  document.querySelectorAll('tr[data-paper]').forEach(row=>visiblePapers.observe(row));
+}
+
+const required=['summary','summary','summary','summary','countries','summary','summary'];
+const extras={3:'topics',4:'institutions',6:'sources'};
+const failed=new Set();
+function loadingPanel(rect,name) {
+  const content=failed.has(name)?`<button data-retry>Retry loading ${name}</button>`:`Loading ${name}…`;
+  return box(rect,'panel',`<div class="empty" role="status">${content}</div>`);
+}
+function requestPage() {
+  const target=page;
+  for(const name of [required[target],extras[target]]) {
+    if(!name||ready.has(name)) continue;
+    failed.delete(name);
+    loadPart(name).catch(error=>{
+      failed.add(name);
+      console.error(error);
+    }).finally(()=>{
+      if(page===target) render(selection?.component||({3:'fields',4:'pairs',6:'papers'})[page]);
+    });
+  }
+}
 function render(keep) {
+  visiblePapers.disconnect();
   $('#tip').hidden=true;
   const saved=keep && $('[data-scroll="'+keep+'"]');
   choices=[];
   grids={};
-  if(data) {
+  const need=required[page],available=ready.has(need);
+  $('#explore').disabled=!available;
+  if(available) {
     const conditions=Object.entries(state);
     filtered=conditions.length?data.papers.filter(p=>conditions.every(([k,v])=>accepts(p,k,v))):data.papers;
     selected=selection?filtered.filter(p=>accepts(p,selection.key,selection.values)):filtered;
     $('#status').textContent=selected.length===1?'1 paper':format(selected.length)+' papers';
-    $('#explore').disabled=false;
+  } else {
+    $('#status').textContent=failed.has(need)?'Data unavailable':'Loading '+need+'…';
   }
   $('#reset').disabled=!selection&&!Object.keys(state).length;
-  $('#visuals').innerHTML=page<2||data?renderers[page]():heading(pages[page][1]);
+  $('#visuals').innerHTML=page<2||available?renderers[page]():heading(pages[page][1])+loadingPanel([25,113,1390,608],need);
+  if(grids.papers) watchPapers();
+  if(!available&&page<2&&failed.has(need)) $('#status').innerHTML='<button data-retry>Retry loading data</button>';
   if(saved) {
     const next=$('[data-scroll="'+keep+'"]');
     if(grids[keep]) loadBatch(next,saved.querySelector('tbody').rows.length-60);
@@ -205,6 +263,7 @@ function showPage() {
   state=filtersByPage[page];
   selection=null;
   $('nav').innerHTML=pages.map(([slug,text,left,width],i)=>`<a href="#${slug}" style="left:${left}px;top:743px;width:${width}px;height:50px" ${page===i?'aria-current="page"':''}>${text}</a>`).join('');
+  requestPage();
   render();
   window.scrollTo(0,0);
 }
@@ -224,13 +283,25 @@ document.addEventListener('click',e=>{
   const clear=e.target.closest('[data-clear]');
   const header=e.target.closest('[data-grid]');
   const mark=e.target.closest('[data-pick]');
+  if(e.target.closest('[data-retry]')) { requestPage(); render(); return; }
   if(clear) {
     delete state[clear.dataset.clear];
     selection=null;
     render();
   } else if(header) {
     const key=page+header.dataset.grid,index=Number(header.dataset.index);
-    sorting[key]={index,asc:sorting[key].index===index?!sorting[key].asc:true};
+    const order={index,asc:sorting[key].index===index?!sorting[key].asc:true};
+    if(header.dataset.grid==='papers'&&index<2) {
+      // Ordering by citation count or access needs no titles. Text sorting does.
+      $('#status').textContent='Loading paper details for sorting…';
+      titlesFor(data.papers).then(()=>{
+        if(!header.isConnected) return;
+        sorting[key]=order;
+        render();
+      }).catch(()=>$('#status').textContent='Could not load titles. Click the column to retry.');
+      return;
+    }
+    sorting[key]=order;
     render();
   } else if(mark) selectMark(choices[mark.dataset.pick],e.ctrlKey||e.metaKey);
   else if(selection&&e.target.closest('#canvas')&&!e.target.closest('nav')) {
@@ -265,15 +336,37 @@ $('#reset').onclick=()=>{
 };
 $('#explore').onclick=()=>{ search(); $('#papers').showModal(); };
 document.querySelectorAll('.close').forEach(button=>button.onclick=()=>button.closest('dialog').close());
-function search() {
+let searchGeneration=0, tableGeneration=0;
+async function search() {
+  const generation=++searchGeneration;
+  const message=$('#search-status');
+  const query=$('#query').value.trim();
+  message.textContent='';
+  if(query) {
+    document.querySelectorAll('[data-sort]').forEach(button=>button.disabled=true);
+    ++tableGeneration;
+    $('#results').textContent='';
+    $('#count').textContent=$('#range').textContent='';
+    $('#next').disabled=$('#prev').disabled=$('#export').disabled=true;
+    message.textContent='Searching papers…';
+    try {
+      await Promise.all([loadPart('sources'),titlesFor(selected)]);
+    } catch {
+      if(generation===searchGeneration) message.textContent='Unable to search. Edit your search to retry.';
+      return;
+    }
+    if(generation!==searchGeneration) return;
+    message.textContent='';
+  }
   const needle = $('#query').value.toLowerCase().trim();
+  document.querySelectorAll('[data-sort]').forEach(button=>button.disabled=false);
   matches = selected.filter(p=>!needle || p.title.toLowerCase().includes(needle) || p.source.toLowerCase().includes(needle));
   offset=0;
   sortPapers();
 }
 
 function sortPapers() {
-  matches.sort((a,b)=>(descending?-1:1)*(a[sortBy]-b[sortBy]) || b.citations-a.citations || a.id.localeCompare(b.id));
+  matches.sort((a,b)=>(descending?-1:1)*(a[sortBy]-b[sortBy]) || b.citations-a.citations || a.rank-b.rank);
   for (const button of document.querySelectorAll('[data-sort]')) {
     const active = button.dataset.sort===sortBy;
     button.parentElement.setAttribute('aria-sort',active ? (descending?'descending':'ascending') : 'none');
@@ -282,14 +375,30 @@ function sortPapers() {
   table();
 }
 
-function table() {
+async function table() {
+  const generation=++tableGeneration;
   $('#count').textContent=format(matches.length);
   const end=Math.min(offset+pageSize,matches.length);
   $('#range').textContent=matches.length ? `${format(offset+1)}–${format(end)} of ${format(matches.length)}` : '0 results';
   $('#prev').disabled = offset===0;
   $('#next').disabled = end===matches.length;
   $('#export').disabled = !matches.length;
-  $('#results').innerHTML=matches.slice(offset,end).map(p=>`<tr>
+  const visible=matches.slice(offset,end);
+  const status=$('#search-status');
+  $('#results').textContent='';
+  status.textContent='Loading paper details…';
+  try {
+    await Promise.all([loadPart('sources'),titlesFor(visible)]);
+  } catch {
+    if(generation===tableGeneration) {
+      status.innerHTML='<button>Retry loading paper details</button>';
+      status.firstChild.onclick=table;
+    }
+    return;
+  }
+  if(generation!==tableGeneration) return;
+  status.textContent='';
+  $('#results').innerHTML=visible.map(p=>`<tr>
     <td><a href="https://openalex.org/${encodeURIComponent(p.id)}" target="_blank" rel="noopener">${escapeHTML(p.title || p.id)} ↗</a>
       <small>${escapeHTML(p.source || 'Source unknown')}</small></td>
     <td>${escapeHTML(p.area)}</td><td>${p.year}</td><td>${format(p.citations)}</td>
@@ -297,14 +406,27 @@ function table() {
   </tr>`).join('') || '<tr><td colspan="5">No matching papers. Try another title or source.</td></tr>';
 }
 
-function exportPapers() {
+async function exportPapers() {
+  const records=matches.slice();
+  const button=$('#export');
+  button.disabled=true;
+  button.textContent='Preparing CSV…';
+  try {
+    await Promise.all([loadPart('sources'),loadPart('countries'),titlesFor(records)]);
+  } catch {
+    $('#search-status').textContent='Could not prepare the CSV. Try exporting again.';
+    return;
+  } finally {
+    button.textContent='Export CSV';
+    button.disabled=!matches.length;
+  }
   const keys=['id','title','year','area','field','type','source','sourceType','countries','citations','access'];
   const csvCell = value=>{
     let text = Array.isArray(value) ? value.join(' | ') : String(value ?? '');
     if (/^\s*[=+@-]/.test(text)) text="'"+text;
     return '"'+text.replaceAll('"','""')+'"';
   };
-  const csv=[keys.join(','),...matches.map(p=>keys.map(k=>csvCell(p[k])).join(','))].join('\r\n');
+  const csv=[keys.join(','),...records.map(p=>keys.map(k=>csvCell(p[k])).join(','))].join('\r\n');
   const link=document.createElement('a');
   link.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8;'}));
   link.download='openalex-papers.csv';
@@ -330,20 +452,3 @@ window.onhashchange=showPage;
 window.onresize=()=>{dismiss();fit();};
 fit();
 showPage();
-async function start() {
-  const response=await fetch('./research.json.gz?v=2');
-  if (!response.ok) throw new Error('Data request failed');
-  const bytes=new Uint8Array(await response.arrayBuffer());
-  const stream=new Blob([bytes]).stream();
-  const json=bytes[0]===31 && bytes[1]===139 ? stream.pipeThrough(new DecompressionStream('gzip')) : stream;
-  data=await new Response(json).json();
-  for(const p of data.papers) {
-    const n=p.citations;
-    p.band=n===0?'A Zero':n<5?'B 1–4':n<10?'C 5–9':n<25?'D 10–24':n<100?'E 25–99':'F 100+';
-  }
-  render();
-}
-start().catch(error=>{
-  console.error(error);
-  $('#status').textContent='Unable to load data. Refresh the page or download the report.';
-});
