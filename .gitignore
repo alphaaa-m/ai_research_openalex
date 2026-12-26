@@ -1,0 +1,20 @@
+# Power BI source folders and local state
+*.Report/
+*.SemanticModel/
+*.pbip
+*.pbit
+.pbi/
+*.pbix
+!/ai_research.pbix
+/document/
+
+# Local runs and environment
+/python/runs/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+.vscode/
+Thumbs.db
+.DS_Store
