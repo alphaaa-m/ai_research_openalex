@@ -37,6 +37,7 @@ def build():
 
     # Keep each paper once and attach the related rows by OpenAlex work ID.
     institutions = {}
+    institution_countries = {}
     topics = {}
     for row in rows("publication_affiliations"):
         paper = papers[row["work_id"]]
@@ -46,6 +47,7 @@ def build():
         key = row["institution_id"]
         if key:
             institutions[key] = row["institution"]
+            institution_countries[key] = country
             paper["institutions"].append(key)
 
     for row in rows("publication_topics"):
@@ -62,7 +64,8 @@ def build():
         if len(paper["pairs"]) != count * (count - 1) // 2:
             raise ValueError(f"Check country pairs for {paper['id']}")
 
-    payload = {"papers": list(papers.values()), "institutions": institutions, "topics": topics}
+    payload = {"papers": list(papers.values()), "institutions": institutions,
+               "institutionCountries": institution_countries, "topics": topics}
     raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
     target = ROOT / "docs" / "research.json.gz"
     temporary = target.with_suffix(".tmp")

@@ -3,55 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Research Atlas · OpenAlex 2015–2025</title>
+  <title>Global AI Research Trends · OpenAlex 2015–2025</title>
   <meta name="description" content="Explore 22,096 papers across six AI research areas by year, institutional affiliation, citation count and open access.">
-  <link rel="stylesheet" href="./style.css">
-  <script defer src="./dashboard.js"></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="icon" href="data:,">
+  <script defer src="./charts.js"></script>
+  <script defer src="./report.js"></script>
+  <script defer src="./dashboard.js?v=2"></script>
 </head>
 <body>
-  <header>
-    <div class="wrap topbar">
-      <a class="brand" href="#overview" aria-label="AI Research Atlas home">
-        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>AI Research Atlas
-      </a>
-      <div class="actions">
-        <button id="about"><span data-icon="info"></span>Methodology</button>
-        <a class="github" href="https://github.com/alphaaa-m/ai_research_openalex" aria-label="GitHub repository" title="View repository"><span data-icon="github"></span></a>
-        <a class="download" href="https://github.com/alphaaa-m/ai_research_openalex/raw/refs/heads/main/ai_research.pbix"><span data-icon="download"></span>Power BI<span class="long"> report</span></a>
+  <main>
+    <div id="frame">
+      <div id="canvas">
+        <div id="visuals"></div>
+        <nav aria-label="Report pages"></nav>
       </div>
     </div>
-    <nav class="wrap" aria-label="Analysis pages">
-      <a href="#overview"><span data-icon="grid"></span>Overview</a>
-      <a href="#areas"><span data-icon="layers"></span>Research areas</a>
-      <a href="#collaboration"><span data-icon="globe"></span>Collaboration</a>
-      <a href="#citations"><span data-icon="book"></span>Citations</a>
-      <a href="#access"><span data-icon="lock"></span>Open access</a>
-    </nav>
-  </header>
-  <main class="wrap">
-    <div class="heading">
-      <div><h1 id="heading">Research overview</h1><p id="description">A sample of AI articles and reviews from OpenAlex, 2015–2025.</p></div>
-      <button class="reset" id="reset"><span data-icon="reset"></span>Reset filters</button>
+    <div class="toolbar">
+      <span id="status" role="status">Loading data…</span>
+      <button id="reset">Reset filters</button>
+      <button id="explore" disabled>Explore papers</button>
+      <button id="about">Methodology</button>
+      <a href="https://github.com/alphaaa-m/ai_research_openalex">GitHub</a>
+      <a href="https://github.com/alphaaa-m/ai_research_openalex/raw/refs/heads/main/report-gallery/ai-research-report.pdf">↓ PDF</a>
+      <a class="download" href="https://github.com/alphaaa-m/ai_research_openalex/raw/refs/heads/main/ai_research.pbix" download="ai_research.pbix">↓ Download PBIX</a>
     </div>
-    <div role="status" id="status">Loading the publication sample…</div>
-    <div id="dashboard" hidden>
-      <form id="filters" aria-label="Filter papers">
-        <label>From<select name="from"></select></label>
-        <label>To<select name="to"></select></label>
-        <label>Research area<select name="area"></select></label>
-        <label>Affiliation country<select name="country"></select></label>
-        <label>Publication type<select name="type"></select></label>
-        <label>Access<select name="access"></select></label>
-      </form>
-      <div id="extra"></div>
-      <section id="metrics" aria-label="Key figures" aria-live="polite"></section>
-      <section id="charts" aria-label="Analysis"></section>
+  </main>
+  <dialog id="papers">
+    <button class="close" aria-label="Close">×</button>
       <section class="panel papers">
         <div class="table-head">
           <div><h2>Explore papers <span id="count"></span></h2></div>
           <div class="tools">
-            <label class="search"><span data-icon="search"></span><input type="search" placeholder="Search titles or sources" aria-label="Search titles or sources" id="query"></label>
-            <button id="export"><span data-icon="download"></span>CSV</button>
+            <label class="search"><input type="search" placeholder="Search titles or sources" aria-label="Search titles or sources" id="query"></label>
+            <button id="export">Export CSV</button>
           </div>
         </div>
         <div class="scroll">
@@ -66,9 +51,7 @@
         </div>
         <div class="pagination"><span id="range"></span><button id="prev">Previous</button><button id="next">Next</button></div>
       </section>
-    </div>
-  </main>
-  <footer class="wrap">Muneeb Ashraf <span>·</span> Data from <a href="https://openalex.org/">OpenAlex</a> (CC0) <span>·</span> December 2026 snapshot</footer>
+  </dialog>
   <dialog id="method">
     <button class="close" aria-label="Close" autofocus>×</button>
     <h2>About this sample</h2>

@@ -1,322 +1,270 @@
 'use strict';
 
-const $ = selector => document.querySelector(selector);
-const icons = {
-  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
-  layers: 'm12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
-  globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
-  book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
-  lock: 'M5 10h14v11H5zM9 10V7a5 5 0 0 1 10 0M12 14v3',
-  download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
-  reset: 'M3 4v6h6M4 10a8.5 8.5 0 1 1 1 7',
-  info: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7v.5',
-  paper: 'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6',
-  search: 'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2 6 6 6',
-  github: 'M9 21v-3.5c-3 .7-4-1.3-4-1.3M15 21v-4c0-1-.4-1.5-.9-2 3.2-.4 6-1.4 6-6 0-1.4-.5-2.5-1.4-3.4.2-.9.2-2-.2-3-1.8 0-3.4 1-4.1 1.4a12 12 0 0 0-5 0C8.5 3.4 7 2.6 5.5 2.6c-.5 1.2-.5 2.3-.2 3C4.4 6.5 4 7.6 4 9c0 4.6 2.7 5.6 6 6-.6.6-1 1.2-1 2.5'
-};
-const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[name]}"/></svg>`;
-document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
-const pages = {
-  overview: ['Research overview', 'A sample of AI articles and reviews from OpenAlex, 2015–2025.'],
-  areas: ['AI research areas', 'Each paper has one reporting area and can have several OpenAlex topics.'],
-  collaboration: ['International collaboration', 'Country counts reflect the locations of authors’ institutions.'],
-  citations: ['Citations per paper', 'Citations recorded by December 2026, grouped by publication year.'],
-  access: ['Open access', 'OpenAlex classifies papers by whether a free copy is available.']
-};
-const colors = ['#395ee2','#0b9f9b','#8960db','#e78b3c','#438ecf','#d56191'];
+const $=selector=>document.querySelector(selector);
 const format = value => value == null ? '—' : value.toLocaleString('en-US', {maximumFractionDigits:1});
 const percent = (part, total) => total ? (part / total * 100).toFixed(1) + '%' : '—';
 const escapeHTML = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const sumCitations = rows => rows.reduce((sum, p) => sum + (p.citations ?? 0), 0);
 const countOpen = rows => rows.filter(p => p.access === 'Open').length;
-const knownAccess = rows => rows.filter(p => ['Open','Closed'].includes(p.access)).length;
-const knownCountry = rows => rows.filter(p => p.countries.length).length;
+
 const multiCountry = rows => rows.filter(p => p.countries.length > 1).length;
-const years = Array.from({length:11}, (_, i) => i + 2015);
-const filters = $('#filters').elements;
-const pageSize = 8;
-let data, view, selected, matches, areaColors;
-let sortBy = 'citations';
-let descending = true;
-let offset = 0;
-let trend = 'papers';
-let visibleYears = [];
+const blank='—', empty='<div class="empty">No matching papers</div>';
+const pageSize=8;
+let data, selected=[], filtered=[], matches, offset=0, sortBy='citations', descending=true;
+let page, state, selection, choices=[], grids={};
+const filtersByPage=pages.map(()=>({}));
+const sorting={};
+const renderers=[overview,modelPage,trendsPage,areasPage,collaborationPage,citationsPage,accessPage];
+const dimensions={area:'AI research area',type:'Publication type',field:'Primary academic field',
+  topics:'Research topic',year:'Year',countries:'Institution country',sourceType:'Source type'};
 
-function counts(rows, key) {
-  const totals = new Map();
-  for (const paper of rows) {
-    const values = Array.isArray(paper[key]) ? paper[key] : [paper[key]];
-    for (const value of values) totals.set(value, (totals.get(value) || 0) + 1);
-  }
-  return [...totals].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+function average(rows) {
+  const n=rows.filter(p=>p.citations!=null).length;
+  return n?sumCitations(rows)/n:null;
 }
-
-function options(select, values, prompt, labels = {}) {
-  select.replaceChildren();
-  if (prompt) select.add(new Option(prompt, ''));
-  for (const value of values) select.add(new Option(labels[value] || value, value));
+function median(rows) {
+  const values=rows.map(p=>p.citations).filter(v=>v!=null).sort((a,b)=>a-b);
+  const mid=values.length>>1;
+  return !values.length?null:values.length%2?values[mid]:(values[mid-1]+values[mid])/2;
 }
-
-function configure() {
-  const areas = counts(data.papers, 'area').map(([key]) => key);
-  areaColors = new Map(areas.map((name, i) => [name, colors[i]]));
-  options(filters.from, years);
-  options(filters.to, years);
-  filters.to.value = years.at(-1);
-  options(filters.area, areas, 'All areas');
-  options(filters.country, counts(data.papers, 'countries').map(([k])=>k).sort(), 'All countries');
-  options(filters.type, ['article','review'], 'All types', {article:'Articles',review:'Reviews'});
-  options(filters.access, ['Open','Closed'], 'All statuses');
-}
-
-function showPage() {
-  if (!data) return;
-  const hash = location.hash.slice(1);
-  view = Object.hasOwn(pages, hash) ? hash : 'overview';
-  $('#heading').textContent = pages[view][0];
-  $('#description').textContent = pages[view][1];
-  for (const link of document.querySelectorAll('nav a')) {
-    if (link.hash === '#' + view) link.setAttribute('aria-current','page');
-    else link.removeAttribute('aria-current');
-  }
-  $('#extra').replaceChildren();
-  if (view === 'areas') {
-    extraFilter('field','Primary academic field','All fields');
-    extraFilter('topics','OpenAlex topic','All topics',data.topics);
-  }
-  if (view === 'access') extraFilter('sourceType','Source type','All source types');
-  applyFilters();
-}
-
-function extraFilter(key, label, prompt, dictionary) {
-  const container = document.createElement('label');
-  container.textContent = label;
-  const select = document.createElement('select');
-  select.name = key;
-  const list = counts(data.papers,key).map(([k]) => k || '(Unrecorded)');
-  list.sort((a,b) => (dictionary?.[a] || a).localeCompare(dictionary?.[b] || b));
-  options(select,list,prompt,dictionary);
-  container.append(select);
-  $('#extra').append(container);
-}
-
-function applyFilters() {
-  $('#tip').hidden = true;
-  const from = +filters.from.value;
-  const to = +filters.to.value;
-  const controls = [...document.querySelectorAll('main select')];
-  for (const input of controls) {
-    const initial = {from:'2015',to:'2025'}[input.name] || '';
-    input.classList.toggle('active',input.value !== initial);
-  }
-  const active = controls.filter(el => el.value && el.name !== 'from' && el.name !== 'to');
-  selected = data.papers.filter(p => p.year >= from && p.year <= to && active.every(({name,value}) => {
-    if (name === 'country') return p.countries.includes(value);
-    if (name === 'topics') return p.topics.includes(value);
-    return (p[name] || '(Unrecorded)') === value;
-  }));
-  const groups = years.filter(y => y >= from && y <= to).map(year => ({
-    year, rows:selected.filter(p => p.year === year)
-  }));
-  visibleYears = groups;
-  renderMetrics(groups);
-  renderCharts(groups);
-  search();
-}
-
-function spark(series, color, id) {
-  if (series.length < 2) return '';
-  const max = Math.max(1,...series);
-  const path = series.map((v,i) => `${i?'L':'M'}${1+i*96/(series.length-1)},${37-v*33/max}`).join(' ');
-  return `<svg class="spark" viewBox="0 0 100 42" aria-hidden="true">
-    <defs><linearGradient id="s${id}" x1="0" x2="0" y1="0" y2="1">
-      <stop stop-color="${color}" stop-opacity=".2"/><stop offset="1" stop-color="${color}" stop-opacity="0"/>
-    </linearGradient></defs>
-    <path d="${path} V42 H1 Z" fill="url(#s${id})"/>
-    <path d="${path}" stroke="${color}" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>`;
-}
-
-function median(sorted) {
-  if (!sorted.length) return null;
-  const mid = Math.floor(sorted.length/2);
-  return sorted.length%2 ? sorted[mid] : (sorted[mid-1]+sorted[mid])/2;
-}
-
-function renderMetrics(groups) {
-  const rows = selected;
-  const n = rows.length;
-  const total = sumCitations(rows);
-  const cited = rows.filter(p => p.citations != null);
-  const known = knownCountry(rows);
-  const international = multiCountry(rows);
-  const open = countOpen(rows);
-  const access = knownAccess(rows);
-  const papers = ['paper','Papers',format(n),'Distinct publications', r => r.length];
-  const citations = ['book','Citations',format(total),`${format(cited.length ? total/cited.length : null)} per paper`, sumCitations];
-  const countries = ['globe','Countries',format(counts(rows,'countries').length),`${percent(known,n)} with country data`,r=>counts(r,'countries').length];
-  const share = ['lock','Open access',percent(open,access),`${format(open)} open papers`,r=>countOpen(r)/knownAccess(r) || 0];
-  let cards = [papers,citations,countries,share];
-  if (view === 'areas') cards = [papers,['layers','Topics',format(counts(rows,'topics').length),'On matching papers'],['book','Academic fields',format(counts(rows,'field').filter(([k])=>k).length),'Primary fields'],citations];
-  if (view === 'collaboration') cards = [countries,['paper','With country data',format(known),'Papers with affiliations'],['globe','International',percent(international,known),`${format(international)} shared papers`],['layers','Country pairs',format(counts(rows,'pairs').length),'Distinct partnerships']];
-  if (view === 'citations') {
-    const sorted = cited.map(p=>p.citations).sort((a,b)=>a-b);
-    cards = [papers,citations,['layers','Median citations',format(median(sorted)),'Per paper'],['book','Cited papers', percent(sorted.filter(v=>v>0).length,sorted.length),'At least one citation']];
-  }
-  if (view === 'access') cards = [papers,share,['book','Closed papers',format(access-open),'No open copy recorded'],['layers','Known status',percent(access,n),'Access data coverage']];
-  $('#metrics').innerHTML = cards.map(([glyph,label,value,note,metric],i) => `
-    <article class="metric" style="--accent:${colors[i]}">
-      <div class="metric-label">${icon(glyph)}${label}</div>
-      <div class="number">${value}</div><small>${note}</small>
-      ${metric && n ? spark(groups.map(g=>metric(g.rows)),colors[i],i) : ''}
-    </article>`).join('');
-}
-
-
-function ranking(title, subtitle, entries, interactive=false) {
-  const max = Math.max(1,...entries.map(item=>item[1]));
-  const bars = entries.map(([label,count,display],i)=>{
-    const color = interactive ? areaColors.get(label) : colors[i%colors.length];
-    const tag = interactive ? 'button' : 'div';
-    const action = interactive ? `data-area="${escapeHTML(label)}"` : '';
-    return `<${tag} ${action} class="rank">
-      <span>${escapeHTML(label || 'Unrecorded')}<b>${display ?? format(count)}</b></span>
-      <span class="track"><i style="width:${100*count/max}%;--accent:${color}"></i></span></${tag}>`;
-  });
-  return `<article class="panel"><h2>${title}</h2><p>${subtitle}</p>
-    <div class="ranking">${bars.join('') || 'No matching records'}</div></article>`;
-}
-
-function matrix(groups) {
-  const heads = groups.map(g => `<th>${g.year}</th>`).join('');
-  const body = counts(selected,'area').map(([area,total])=>{
-    const cells = groups.map(g=>{
-      const n = g.rows.filter(p=>p.area===area).length;
-      const shade = Math.sqrt(n/total);
-      return `<td title="${format(n)} of ${format(total)}" style="background:rgba(49,79,199,${shade});color:${shade>.60?'white':'#172952'}">${percent(n,total)}</td>`;
-    }).join('');
-    return `<tr><td>${escapeHTML(area)}</td>${cells}</tr>`;
-  }).join('');
-  return `<article class="panel"><h2>Publication timing</h2><p>Each row divides one research area's papers across the selected years.</p>
-    <div class="scroll"><table class="matrix"><thead><tr><th>Area</th>${heads}</tr></thead><tbody>${body}</tbody></table></div></article>`;
-}
-
-function renderCharts(groups) {
-  const charts = $('#charts');
-  if (!selected.length) {
-    charts.innerHTML = '<div class="panel empty">No papers match these filters. Try a wider year range or reset the filters.</div>';
-    return;
-  }
-  const areas = () => ranking('Research areas','Select a bar to filter papers',counts(selected,'area'),true);
-  const pair = (first,second) => `<div class="pair even">${first}${second}</div>`;
-  const trends = `<article class="panel"><div class="panel-head"><div>
-      <h2>Publication trends</h2><p id="unit"></p></div>
-      <div class="toggle"><button data-trend="papers">Papers</button><button data-trend="citations">Citations</button></div>
-    </div><div class="plot" id="plot"></div></article>`;
-  if (view === 'overview') charts.innerHTML = `<div class="pair">${trends}${areas()}</div>`;
-  if (view === 'areas') {
-    const fields = counts(selected,'field').slice(0,6);
-    charts.innerHTML = pair(areas(),ranking('Primary academic fields','Top fields by paper count', fields))+matrix(groups);
-  }
-  if (view === 'collaboration') {
-    const countries = counts(selected,'countries').slice(0,8);
-    const pairs = counts(selected,'pairs').slice(0,8);
-    const institutions = counts(selected,'institutions').slice(0,6).map(([id,n])=>[data.institutions[id],n]);
-    charts.innerHTML = pair(ranking('Countries','Papers with an affiliated institution',countries),
-      ranking('Country partnerships','All country pairs on matching papers',pairs))
-      +ranking('Institutions','Top institutions by distinct papers',institutions);
-  }
-  if (view === 'citations') {
-    const brackets = [['0',0,0],['1–4',1,4],['5–9',5,9],['10–24',10,24],['25–99',25,99],['100+',100,Infinity]];
-    const bands = brackets.map(([label,min,max])=>[label,selected.filter(p=>p.citations!=null && p.citations>=min && p.citations<=max).length]);
-    const averages = counts(selected,'area').map(([area])=>{
-      const rows = selected.filter(p=>p.area===area && p.citations!=null);
-      const average = rows.length ? sumCitations(rows)/rows.length : 0;
-      const middle = median(rows.map(p=>p.citations).sort((a,b)=>a-b));
-      return [area,average,`${format(average)} / ${format(middle)}`];
-    }).sort((a,b)=>b[1]-a[1]);
-    charts.innerHTML = pair(ranking('Citation distribution','Papers in each citation range',bands),
-      ranking('Citations by area','Average / median per paper · bar length shows the average',averages));
-  }
-  if (view === 'access') {
-    const sources = counts(selected,'source').filter(([name])=>name).slice(0,6);
-    const byType = counts(selected,'sourceType').map(([name,n])=>{
-      const group = selected.filter(p=>p.sourceType===name);
-      return [name,n,`${format(n)} · ${percent(countOpen(group),knownAccess(group))} open`];
-    });
-    charts.innerHTML = pair(ranking('Source types','Paper count and open share by outlet type',byType),
-      ranking('Publication sources','Top named sources by paper count',sources));
-  }
-  if (view==='overview') {
-    const draw = ()=>drawPlot(groups);
-    charts.querySelectorAll('[data-trend]').forEach(button=>button.onclick=()=>{
-      trend=button.dataset.trend;
-      draw();
-    });
-    draw();
-  }
-}
-
-function drawPlot(groups) {
-  const plot = $('#plot');
-  const width = plot.clientWidth;
-  const height = plot.clientHeight;
-  const points = groups.map(g=>trend==='papers' ? g.rows.length : sumCitations(g.rows));
-  const maximum = Math.max(...points,1);
-  const unit = 10**Math.floor(Math.log10(maximum/4));
-  const step = Math.max(1,Math.ceil(maximum/4/unit)*unit);
-  const x = i => groups.length===1 ? width/2 : 46+(width-68)*i/(groups.length-1);
-  const y = value => height-32-(height-48)*value/(step*4);
-  $('#unit').textContent = trend==='papers' ? 'Papers by publication year' : 'Total citations by publication year';
-  document.querySelectorAll('[data-trend]').forEach(b=>{
-    b.classList.toggle('chosen',b.dataset.trend===trend);
-    b.setAttribute('aria-pressed',b.dataset.trend===trend);
-  });
-  const grid = Array.from({length:5},(_,i)=>{
-    const value = step*i;
-    const label = value>=1000 ? format(value/1000)+'k' : value;
-    return `<text x="35" y="${y(value)+4}" text-anchor="end">${label}</text>
-      <path d="M44 ${y(value)} H${width-16}" stroke="#e2e8f1" stroke-dasharray="4 4"/>`;
-  }).join('');
-  const line = points.map((v,i)=>`${i?'L':'M'}${x(i)},${y(v)}`).join(' ');
-  const stride = Math.max(1,Math.ceil(groups.length*38/(width-50)));
-  const labels = [];
-  const dots = groups.map((g,i)=>{
-    const prev=points[i-1];
-    const growth = prev && points[i] && trend==='papers' ? `\n${percent(points[i]-prev,prev)} vs ${g.year-1}` : '';
-    const note = `${g.year}\n${format(points[i])} ${trend}${growth}`;
-    if (i===0 || (groups.length-1-i)%stride===0 && i>=stride) {
-      labels.push(`<text x="${x(i)}" y="${height-6}" text-anchor="middle">${g.year}</text>`);
+function groupBy(rows,key,countries) {
+  const groups=new Map();
+  for(const p of rows) {
+    const values=Array.isArray(p[key])?new Set(p[key]):[p[key]];
+    for(const value of values) {
+      if(countries&&!countries.has(data.institutionCountries[value])) continue;
+      if(!groups.has(value)) groups.set(value,[]);
+      groups.get(value).push(p);
     }
-    const left = i ? (x(i-1)+x(i))/2 : 40;
-    const right = i===groups.length-1 ? width-2 : (x(i)+x(i+1))/2;
-    return `<circle cx="${x(i)}" cy="${y(points[i])}" r="4" fill="#395ee2" stroke="white" stroke-width="2"/>
-      <g class="hit" tabindex="0" role="img" aria-label="${note}">
-        <rect x="${left}" width="${right-left}" height="${y(0)}" fill="transparent"/>
-        <line x1="${x(i)}" x2="${x(i)}" y1="${y(points[i])}" y2="${y(0)}" stroke="#395ee2" stroke-dasharray="4 3"/>
-        <circle cx="${x(i)}" cy="${y(points[i])}" r="6" fill="#395ee2" stroke="white" stroke-width="2"/>
-      </g>`;
-  }).join('');
-  plot.innerHTML = `<svg width="100%" height="100%" aria-label="${trend} by publication year">
-    <defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#4268ed" stop-opacity=".28"/>
-      <stop offset="1" stop-color="#4268ed" stop-opacity=".025"/></linearGradient></defs>
-    ${grid}<path d="${line} V${y(0)} H${x(0)} Z" fill="url(#fade)"/>
-    <path d="${line}" stroke="#395ee2" stroke-width="3" stroke-linejoin="round" fill="none"/>
-    ${labels.join('')}${dots}</svg>`;
-  const tip=$('#tip');
-  for (const hit of plot.querySelectorAll('.hit')) {
-    const show = ()=>{
-      const bounds=hit.querySelector('circle').getBoundingClientRect();
-      tip.textContent=hit.getAttribute('aria-label');
-      tip.hidden=false;
-      tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-5,bounds.left-tip.offsetWidth/2))+'px';
-      tip.style.top=Math.max(4,bounds.top-tip.offsetHeight-6)+'px';
-    };
-    hit.onpointerenter=hit.onfocus=show;
-    hit.onpointerleave=hit.onblur=()=>tip.hidden=true;
   }
+  return [...groups].sort(([a,x],[b,y])=>y.length-x.length||String(a).localeCompare(String(b)));
+}
+function byYear(rows) {
+  return groupBy(rows,'year').map(([year,rows])=>({year,rows})).sort((a,b)=>a.year-b.year);
+}
+function accepts(p,key,values) {
+  if(key==='areaYear') return values.has(p.area+'|'+p.year);
+  return Array.isArray(p[key])?p[key].some(v=>values.has(v)):values.has(p[key]);
+}
+function rowsFor(component) {
+  return selection?.component===component?filtered:selected;
+}
+function pick(component,key,value,tip) {
+  if(key==='statistic') return '';
+  const id=choices.push({component,key,value})-1;
+  const active=selection?.component===component && selection.key===key;
+  const pressed=active && selection.values.has(value);
+  return `data-pick="${id}" tabindex="0" role="button" aria-pressed="${pressed}" aria-label="${escapeHTML(tip)}" data-tip="${escapeHTML(tip)}" ${active&&!pressed?'data-dim':''}`;
+}
+function selectMark({component,key,value},multi) {
+  const same=selection?.component===component&&selection.key===key;
+  const values=same?selection.values:new Set();
+  if(multi) {
+    if(values.has(value)) values.delete(value);
+    else values.add(value);
+  } else if(values.has(value)&&values.size===1) values.clear();
+  else { values.clear(); values.add(value); }
+  selection=values.size?{component,key,values}:null;
+  render(component);
 }
 
+const displayName=(key,value)=>key==='topics'?data.topics[value]:value||'(Blank)';
+function slicer(rect,key) {
+  const values=state[key];
+  const caption=!values?'All':values.size>1?'Multiple selections':displayName(key,[...values][0]);
+  const clear=values?`<button class="clear" aria-label="Clear ${dimensions[key]}" data-clear="${key}">×</button>`:'';
+  return box(rect,'slicer',`<label for="filter-${key}">${dimensions[key]}${clear}</label>
+    <button class="select" id="filter-${key}" data-filter="${key}" aria-expanded="false"><span>${escapeHTML(caption)}</span></button>`);
+}
+function dismiss() {
+  $('.menu')?.remove();
+  $('.select[aria-expanded=true]')?.setAttribute('aria-expanded','false');
+}
+function openSlicer(button) {
+  const key=button.dataset.filter;
+  const anchor=button.parentElement;
+  const width=Math.max(anchor.offsetWidth-24,key==='topics'||key==='field'?385:220);
+  const menu=document.createElement('div');
+  menu.className='menu';
+  menu.style.cssText=`left:${Math.min(1425-width,anchor.offsetLeft+12)}px;top:${anchor.offsetTop+65}px;width:${width}px`;
+  const others=Object.entries(state).filter(([k])=>k!==key);
+  const candidates=data.papers.filter(p=>others.every(([k,set])=>accepts(p,k,set)));
+  const values=[...new Set([...groupBy(candidates,key).map(([v])=>v),...state[key]||[]])]
+    .sort((a,b)=>String(displayName(key,a)).localeCompare(String(displayName(key,b))));
+  menu.innerHTML=`<input type="search" placeholder="Search" aria-label="Search ${dimensions[key]}"><div></div>`;
+  const searchBox=menu.firstElementChild;
+  function options() {
+    const query=searchBox.value.toLowerCase();
+    const item=(i,name,on)=>`<label><input type="checkbox" value="${i}" ${on?'checked':''}>${escapeHTML(name)}</label>`;
+    menu.lastElementChild.innerHTML=item(-1,'Select all',!state[key])+values.map((value,i)=>{
+      const name=displayName(key,value);
+      return String(name).toLowerCase().includes(query)?item(i,name,state[key]?.has(value)):'';
+    }).join('');
+  }
+  menu.onchange=event=>{
+    if(event.target.type!=='checkbox') return;
+    const i=Number(event.target.value);
+    const set=state[key]||new Set();
+    if(i<0) set.clear();
+    else if(event.target.checked) set.add(values[i]);
+    else set.delete(values[i]);
+    if(set.size && set.size!==values.length) state[key]=set;
+    else delete state[key];
+    selection=null;
+    render();
+    $('#filter-'+key).setAttribute('aria-expanded','true');
+    options();
+  };
+  searchBox.oninput=options;
+  options();
+  $('#canvas').append(menu);
+  button.setAttribute('aria-expanded','true');
+  searchBox.focus({preventScroll:true});
+}
 
+function grid(rect,title,component,key,columns,widths,rows,options={}) {
+  const sortKey=page+component;
+  let order=sorting[sortKey];
+  if(!order||order.index>=columns.length) {
+    const index=options.sort??1;
+    order=sorting[sortKey]={index,asc:index===0||!!options.asc};
+  }
+  const {index,asc}=order;
+  rows.sort((a,b)=>{
+    const x=a[index],y=b[index];
+    const result=typeof x==='string'?x.localeCompare(y):x-y;
+    return result*(asc?1:-1)||String(a[0]).localeCompare(String(b[0]));
+  });
+  const max=rows.reduce((m,row)=>options.matrix?Math.max(m,...row.slice(1)):Math.max(m,Number(row[1])||0),1e-9);
+  const header=columns.map((name,i)=>`<th ${i===index?'aria-sort="'+(asc?'ascending':'descending')+'"':''}>
+    <button data-grid="${component}" data-index="${i}">${escapeHTML(name)}</button></th>`).join('');
+  function rowHTML(row) {
+    const value=row[options.id??0];
+    const tip=columns.map((col,i)=>`${col}   ${display(row[i],i)}`).join('\n');
+    function display(v,i) {
+      if(v==null) return '';
+      if(options.percent===i||options.matrix&&i>0) return percent(v,1);
+      return i>0?format(v):v;
+    }
+    const cells=columns.map((name,i)=>{
+      const v=row[i],content=escapeHTML(display(v,i));
+      const numeric=i>0&&typeof v==='number';
+      if(options.matrix&&i>0&&v!=null) {
+        const color=`color-mix(in srgb,#50b9c8 ${v/max*100}%,#eef6fd)`;
+        return `<td class="numeric" style="background:${color}" ${pick(component,'areaYear',value+'|'+name,row[0]+' · '+name+'\n'+content)}>${content}</td>`;
+      }
+      if(numeric&&i===1&&!options.matrix) return `<td class="numeric bar" style="--width:${100*v/max}%">${content}</td>`;
+      return `<td class="${numeric?'numeric':''}">${content}</td>`;
+    }).join('');
+    return `<tr ${pick(component,key,value,tip)}>${cells}</tr>`;
+  }
+  // Add rows in batches so a 22,096-paper table stays responsive.
+  grids[component]={rows,rowHTML};
+  const cols=widths.map(w=>`<col style="width:${w}px">`).join('');
+  return box(rect,'panel report'+(options.matrix?' matrix':''),
+    `<h2>${title}</h2><div class="grid" data-scroll="${component}"><table style="width:${widths.reduce((a,b)=>a+b)}px">
+    <colgroup>${cols}</colgroup><thead><tr>${header}</tr></thead><tbody>${rows.slice(0,60).map(rowHTML).join('')}</tbody></table>${rows.length?'':empty}</div>`);
+}
+function loadBatch(el,count=60) {
+  const grid=grids[el.dataset.scroll];
+  if(!grid) return;
+  const body=el.querySelector('tbody'), start=body.rows.length;
+  if(start<grid.rows.length) body.insertAdjacentHTML('beforeend',grid.rows.slice(start,start+count).map(grid.rowHTML).join(''));
+}
+document.addEventListener('scroll',e=>{
+  const el=e.target;
+  $('#tip').hidden=true;
+  if(el.matches?.('.grid')&&el.scrollHeight-el.scrollTop-el.clientHeight<250) loadBatch(el);
+},true);
+
+function render(keep) {
+  $('#tip').hidden=true;
+  const saved=keep && $('[data-scroll="'+keep+'"]');
+  choices=[];
+  grids={};
+  if(data) {
+    const conditions=Object.entries(state);
+    filtered=conditions.length?data.papers.filter(p=>conditions.every(([k,v])=>accepts(p,k,v))):data.papers;
+    selected=selection?filtered.filter(p=>accepts(p,selection.key,selection.values)):filtered;
+    $('#status').textContent=selected.length===1?'1 paper':format(selected.length)+' papers';
+    $('#explore').disabled=false;
+  }
+  $('#reset').disabled=!selection&&!Object.keys(state).length;
+  $('#visuals').innerHTML=page<2||data?renderers[page]():heading(pages[page][1]);
+  if(saved) {
+    const next=$('[data-scroll="'+keep+'"]');
+    if(grids[keep]) loadBatch(next,saved.querySelector('tbody').rows.length-60);
+    next.scrollTo(saved.scrollLeft,saved.scrollTop);
+  }
+}
+function showPage() {
+  dismiss();
+  const hash=location.hash.slice(1);
+  const name=hash==='areas'?'research-areas':hash==='trends'?'publication-trends':hash;
+  page=Math.max(0,pages.findIndex(([slug])=>slug===name));
+  state=filtersByPage[page];
+  selection=null;
+  $('nav').innerHTML=pages.map(([slug,text,left,width],i)=>`<a href="#${slug}" style="left:${left}px;top:743px;width:${width}px;height:50px" ${page===i?'aria-current="page"':''}>${text}</a>`).join('');
+  render();
+  window.scrollTo(0,0);
+}
+function fit() {
+  const mobile=matchMedia('(max-width:760px) and (orientation:portrait)').matches;
+  const scale=Math.min(innerWidth/1440,Math.max(240,innerHeight-46)/810);
+  $('#frame').style.width=$('.toolbar').style.width=mobile?'':1440*scale+'px';
+  $('#frame').style.height=mobile?'':810*scale+'px';
+  $('#canvas').style.transform=mobile?'':`scale(${scale})`;
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.menu')) return;
+  const filter=e.target.closest('[data-filter]');
+  const wasOpen=filter?.getAttribute('aria-expanded')==='true';
+  dismiss();
+  if(filter) { if(!wasOpen) openSlicer(filter); return; }
+  const clear=e.target.closest('[data-clear]');
+  const header=e.target.closest('[data-grid]');
+  const mark=e.target.closest('[data-pick]');
+  if(clear) {
+    delete state[clear.dataset.clear];
+    selection=null;
+    render();
+  } else if(header) {
+    const key=page+header.dataset.grid,index=Number(header.dataset.index);
+    sorting[key]={index,asc:sorting[key].index===index?!sorting[key].asc:true};
+    render();
+  } else if(mark) selectMark(choices[mark.dataset.pick],e.ctrlKey||e.metaKey);
+  else if(selection&&e.target.closest('#canvas')&&!e.target.closest('nav')) {
+    selection=null;
+    render();
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('dialog[open]')) {
+    if($('.menu')) dismiss();
+    else {selection=null;render();}
+  }
+  if(['Enter',' '].includes(e.key)&&e.target.matches('[data-pick]')) {
+    e.preventDefault();
+    selectMark(choices[e.target.dataset.pick],e.ctrlKey||e.metaKey);
+  }
+});
+document.addEventListener('pointermove',e=>{
+  const target=e.target.closest('[data-tip]'), tip=$('#tip');
+  tip.hidden=!target||e.pointerType==='touch';
+  if(tip.hidden) return;
+  tip.textContent=target.dataset.tip;
+  tip.style.left=Math.max(0,Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14))+'px';
+  tip.style.top=Math.max(0,Math.min(innerHeight-tip.offsetHeight-8,e.clientY+14))+'px';
+});
+document.documentElement.onpointerleave=()=>$('#tip').hidden=true;
+$('#reset').onclick=()=>{
+  state=filtersByPage[page]={};
+  selection=null;
+  $('#query').value='';
+  render();
+};
+$('#explore').onclick=()=>{ search(); $('#papers').showModal(); };
+document.querySelectorAll('.close').forEach(button=>button.onclick=()=>button.closest('dialog').close());
 function search() {
   const needle = $('#query').value.toLowerCase().trim();
   matches = selected.filter(p=>!needle || p.title.toLowerCase().includes(needle) || p.source.toLowerCase().includes(needle));
@@ -365,67 +313,37 @@ function exportPapers() {
 }
 
 $('#about').onclick=()=>$('#method').showModal();
-$('.close').onclick=()=>$('#method').close();
-$('#reset').disabled=true;
+$('#query').oninput=search;
+$('#export').onclick=exportPapers;
+$('#next').onclick=()=>{offset+=pageSize;table();};
+$('#prev').onclick=()=>{offset-=pageSize;table();};
+for (const button of document.querySelectorAll('[data-sort]')) {
+  button.onclick=()=>{
+    descending=sortBy===button.dataset.sort ? !descending : true;
+    sortBy=button.dataset.sort;
+    offset=0;
+    sortPapers();
+  };
+}
+
+window.onhashchange=showPage;
+window.onresize=()=>{dismiss();fit();};
+fit();
+showPage();
 async function start() {
-  const response=await fetch('./research.json.gz');
+  const response=await fetch('./research.json.gz?v=2');
   if (!response.ok) throw new Error('Data request failed');
   const bytes=new Uint8Array(await response.arrayBuffer());
   const stream=new Blob([bytes]).stream();
   const json=bytes[0]===31 && bytes[1]===139 ? stream.pipeThrough(new DecompressionStream('gzip')) : stream;
   data=await new Response(json).json();
-  configure();
-  $('#dashboard').hidden=false;
-  showPage();
-  $('#status').hidden=true;
-  $('#reset').disabled=false;
-  $('#reset').onclick=()=>{
-    $('#filters').reset();
-    filters.to.value=years.at(-1);
-    $('#query').value='';
-    trend='papers';
-    sortBy='citations';
-    descending=true;
-    showPage();
-  };
-  $('#filters').onchange=event=>{
-    if (+filters.from.value > +filters.to.value) {
-      if (event.target===filters.from) filters.to.value=filters.from.value;
-      else filters.from.value=filters.to.value;
-    }
-    applyFilters();
-  };
-  $('#extra').onchange=applyFilters;
-  $('#charts').onclick=event=>{
-    const bar=event.target.closest('[data-area]');
-    if (!bar) return;
-    filters.area.value=filters.area.value===bar.dataset.area?'':bar.dataset.area;
-    applyFilters();
-  };
-  $('#query').oninput=search;
-  $('#export').onclick=exportPapers;
-  $('#next').onclick=()=>{offset+=pageSize;table();};
-  $('#prev').onclick=()=>{offset-=pageSize;table();};
-  for (const button of document.querySelectorAll('[data-sort]')) {
-    button.onclick=()=>{
-      descending=sortBy===button.dataset.sort ? !descending : true;
-      sortBy=button.dataset.sort;
-      offset=0;
-      sortPapers();
-    };
+  for(const p of data.papers) {
+    const n=p.citations;
+    p.band=n===0?'A Zero':n<5?'B 1–4':n<10?'C 5–9':n<25?'D 10–24':n<100?'E 25–99':'F 100+';
   }
-  window.onhashchange=showPage;
-  let resizeTimer;
-  window.onresize=()=>{
-    clearTimeout(resizeTimer);
-    resizeTimer=setTimeout(()=>{
-      if ($('#plot')) drawPlot(visibleYears);
-    },150);
-  };
+  render();
 }
 start().catch(error=>{
   console.error(error);
-  $('#dashboard').hidden=true;
-  $('#status').hidden=false;
-  $('#status').textContent='Could not load the data. Open the hosted site in a current browser and refresh the page.';
+  $('#status').textContent='Unable to load data. Refresh the page or download the report.';
 });

@@ -1,10 +1,10 @@
-# AI Research Atlas
+# Analysis of Global AI Research Trends
 
-[Explore the live dashboard](https://alphaaa-m.github.io/ai_research_openalex/) · [Download the Power BI report](https://github.com/alphaaa-m/ai_research_openalex/raw/refs/heads/main/ai_research.pbix)
+[Explore the live dashboard](https://alphaaa-m.github.io/ai_research_openalex/) · [Download the seven-page PDF](https://github.com/alphaaa-m/ai_research_openalex/raw/refs/heads/main/report-gallery/ai-research-report.pdf) · [Download the Power BI report (.pbix)](https://github.com/alphaaa-m/ai_research_openalex/raw/refs/heads/main/ai_research.pbix)
 
 How did publication patterns differ across six areas of AI from 2015 to 2025? This project follows 22,096 OpenAlex articles and reviews from title searches through a Python data pipeline, a seven-page Power BI report and an interactive web dashboard.
 
-[![Dashboard preview with annual publication trends and the six research areas](assets/overview.png)](https://alphaaa-m.github.io/ai_research_openalex/)
+[![Overview from the original Power BI report](report-gallery/01-overview.png)](https://alphaaa-m.github.io/ai_research_openalex/)
 
 ## Explore the findings
 
@@ -16,7 +16,23 @@ How did publication patterns differ across six areas of AI from 2015 to 2025? Th
 | How skewed were citations? | Across 754,404 citations, the mean was 34.1 per paper and the median was 8. |
 | How many papers were freely available? | OpenAlex marked 16,298 papers open (73.8%) and 5,798 closed. |
 
-The [web dashboard](https://alphaaa-m.github.io/ai_research_openalex/) combines the overview and publication trends. It also covers [research areas](https://alphaaa-m.github.io/ai_research_openalex/#areas), [collaboration](https://alphaaa-m.github.io/ai_research_openalex/#collaboration), [citations](https://alphaaa-m.github.io/ai_research_openalex/#citations) and [open access](https://alphaaa-m.github.io/ai_research_openalex/#access). Filters apply across views. Search inside the table to narrow the paper list, follow titles to OpenAlex or export matching rows as a CSV.
+## Report gallery
+
+The web dashboard follows the seven Power BI pages. The [report gallery](report-gallery/) contains a [PDF of the full report](report-gallery/ai-research-report.pdf) and full-resolution images rendered from the Power BI export.
+
+| Page | Interactive dashboard | Power BI image |
+| --- | --- | --- |
+| 1 | [Overview](https://alphaaa-m.github.io/ai_research_openalex/#overview) | [View Overview](report-gallery/01-overview.png) |
+| 2 | [Data Model](https://alphaaa-m.github.io/ai_research_openalex/#data-model) | [View Data Model](report-gallery/02-data-model.png) |
+| 3 | [Publication Trends](https://alphaaa-m.github.io/ai_research_openalex/#publication-trends) | [View Publication Trends](report-gallery/03-publication-trends.png) |
+| 4 | [Research Areas](https://alphaaa-m.github.io/ai_research_openalex/#research-areas) | [View Research Areas](report-gallery/04-research-areas.png) |
+| 5 | [Collaboration](https://alphaaa-m.github.io/ai_research_openalex/#collaboration) | [View Collaboration](report-gallery/05-collaboration.png) |
+| 6 | [Citations](https://alphaaa-m.github.io/ai_research_openalex/#citations) | [View Citations](report-gallery/06-citations.png) |
+| 7 | [Access](https://alphaaa-m.github.io/ai_research_openalex/#access) | [View Access](report-gallery/07-access.png) |
+
+On pages 3–7, use the dropdowns to filter the current page. Hover over a chart for details. Select a bar, tile or table row to filter related visuals. Hold Ctrl or Command to select several items in one chart. Click again or press Escape to clear a chart selection. **Reset filters** clears the current page.
+
+**Explore papers** lets you search the selection, open a paper in OpenAlex or export a CSV. The web version runs in your browser. Download the PBIX to inspect the data model, DAX measures and native Power BI interactions.
 
 ## Data and methods
 
@@ -34,7 +50,7 @@ Title terms, sample caps, missing affiliation data and differences in metadata c
 | [data/](data/) | Publications, paper–topic links, affiliations, country pairs and the collection manifest |
 | [python/](python/) | Collection, cleaning and web data preparation scripts |
 | [docs/](docs/) | GitHub Pages site using HTML, CSS and JavaScript with a compressed data snapshot |
-| [licenses/](licenses/) | Country code attribution and license |
+| [report-gallery/](report-gallery/) | Seven original report pages in PNG format and the complete PDF |
 
 ## Run locally
 
@@ -52,4 +68,6 @@ The original collection scripts use saved checkpoints by default. `python/pipeli
 
 ## Credits
 
-Analysis and dashboard by **Muneeb Ashraf**. [OpenAlex metadata](https://openalex.org/transparency) is available under CC0. Individual publications retain their own licenses. The country lookup uses [iso-codes](licenses/iso-codes-notice.txt) under [LGPL 2.1 or later](licenses/iso-codes-LGPL-2.1.txt).
+Analysis and dashboard by **Muneeb Ashraf**. [OpenAlex metadata](https://openalex.org/transparency) is available under CC0. Individual publications retain their own licenses.
+
+The country lookup adapts [Debian iso-codes](https://salsa.debian.org/iso-codes-team/iso-codes), © 2001–2008 Alastair McKinstry, © 2004–2016 Christian Perrier and © 2005–2025 Dr. Tobias Quathamer. It is distributed without warranty under [LGPL 2.1 or later](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html). The cleaning script documents shortened names and the additional XK entry.

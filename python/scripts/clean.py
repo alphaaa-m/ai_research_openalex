@@ -6,7 +6,7 @@ from 02_clean_openalex.py in the original pipeline. No database or network IO.
 countries.json uses alpha_2 plus common_name, falling back to name, from
 Debian iso-codes, https://salsa.debian.org/iso-codes-team/iso-codes (LGPL-2.1+).
 We shortened BN, CD, CG, FK, FM, MF, PS, RU, SX, VA, VG and VI for display
-and added XK as a practical lookup. See the notices in docs.
+and added XK as a practical lookup. See the credits in README.md.
 """
 from __future__ import annotations
 
